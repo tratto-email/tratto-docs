@@ -114,6 +114,33 @@ Acme Inc — Milano
   unsubscribe links and company information.
 - **`::: include brand-header`**: the [workspace logo](#the-workspace-logo),
   in a header band. A single line, with no closing `:::`.
+- **`::: hero`**: a full-width band with centred text and buttons, on the
+  button colour of your theme. Put an image URL after the name, as in
+  `::: hero https://example.com/cover.png`, to use it as the background.
+- **`::: social`**: a row of social icons, built from a list of links. The
+  networks with an icon and the `422` for the others are described in
+  [Images](/en/docs/images#putting-an-image-in-a-template).
+
+```markdown
+::: hero
+# Spring sale
+Two weeks only.
+
+[Shop now](https://example.com/shop){button}
+:::
+
+::: social
+- [LinkedIn](https://www.linkedin.com/company/acme)
+- [GitHub](https://github.com/acme)
+:::
+```
+
+The renderer also knows `::: centered`, `::: highlight`, `::: columns` (with
+`::: column` blocks inside) and `::: accordion`, plus two single lines with no
+closing `:::`: `::: spacer` (optionally followed by a height) and
+`::: divider`. Any other name is not a
+directive: the line stays in the email as text (see
+[`unrendered_directive`](#directives-that-reach-the-email-as-text)).
 
 ### The workspace logo
 
@@ -150,6 +177,11 @@ Turn any link into a call-to-action button with the `{button}` attribute:
 
 [Learn more](https://example.com){button.secondary}
 ```
+
+A button is always a link with `{button}` or `{button.secondary}` after it.
+There is no `::: button` directive: written that way, the colons reach the
+recipient as text, and the template reports an
+[`unrendered_directive`](#directives-that-reach-the-email-as-text) warning.
 
 ### Variables
 
@@ -369,14 +401,93 @@ The ones you are most likely to meet:
 - **`Unknown partial "brand-header"`**: the document includes the logo but
   the workspace has none uploaded. Nothing is drawn in its place.
 
-Only two situations reject the request outright, both with
+Three situations reject the request outright, all with
 `VALIDATION_ERROR` (422):
 
 - **Empty markdown** — `"markdown must not be empty."`
 - **Conflicting fields** — `markdown` together with `html`, on templates or on
   `POST /v1/emails`.
+- **A `::: social` link to a network Tratto has no icon for**, such as
+  Pinterest: `Social network "pinterest" has no Tratto icon; use a plain text
+  link instead.` See [Images](/en/docs/images#putting-an-image-in-a-template)
+  for the supported networks and for using your own icons.
 
 See [Error Codes](/en/docs/error-codes#validation-errors) for the payloads.
+
+## Content warnings
+
+Render warnings report markdown the renderer could not handle. Content
+warnings report content that rendered and is still wrong. Every response that
+returns a whole template or campaign carries them in `contentWarnings`, a list
+of `{ code, detail }` objects, where `detail` is the exact fragment that
+triggered the rule. List responses do not include them. They are computed when
+you read the template, never stored, and they are advice only: nothing here
+blocks a save or a send, and your content is never rewritten.
+
+| `code` | What it means |
+|---|---|
+| `subject_variable` | A variable in the campaign subject that the send does not fill in. |
+| `unknown_variable` | A variable in a campaign body that the send does not fill in. Campaigns fill in `{{email}}`, `{{firstName}}`, `{{lastName}}` and `{{unsubscribe_url}}`; anything else becomes an empty string. |
+| `missing_unsubscribe_url` | A campaign body without `{{unsubscribe_url}}`. The unsubscribe footer is still appended, so recipients can always opt out. |
+| `placeholder_link` | A link to `#`, `example.com` (or `.org`, `.net`), `localhost` or `127.0.0.1`. |
+| `missing_brand_header` | The workspace has a logo, but the markdown has no `::: include brand-header` line. |
+| `image_without_alt` | An image with no alt text. See [Images](/en/docs/images). |
+| `single_brace_variable` | Text written with single braces, which the renderer dropped. |
+| `unrendered_directive` | A `:::` line the renderer did not recognise, left in the email as text. |
+
+The last two apply to Markdown templates and campaigns only. The list of
+codes can grow: if your code reads `contentWarnings`, show or log a `code` it
+does not know instead of failing on it.
+
+### Text dropped by single braces
+
+Requires API 0.41.0 or later.
+
+In Markdown, `{...}` after a heading, a link or other inline element is read
+as an attribute list, not as text. So `# Hello {firstName}` renders as a
+heading that says only "Hello", and the renderer reports nothing. The same
+mistake in a link target, such as `[Unsubscribe]({unsubscribe})`, produces a
+link to `%7Bunsubscribe%7D`, which goes nowhere.
+
+`single_brace_variable` fires when a `{name}` fragment in the markdown appears
+fewer times in the rendered HTML than in the source, or when a link target
+contains a percent-encoded `{...}`. The `detail` is the fragment, or the link
+target. Braces inside inline code and code blocks are ignored, and so are the
+`{button}` and `{fallback}` attributes.
+
+The fix is almost always double braces, which is how variables are written:
+
+```markdown
+# Hello {{firstName}}
+
+[Unsubscribe]({{unsubscribe_url}})
+```
+
+### Directives that reach the email as text
+
+Requires API 0.41.0 or later.
+
+A `:::` line with a name the renderer does not know is not an error: it stays
+in the email as literal text, colons included. `unrendered_directive` fires
+when `:::` appears in the rendered HTML outside a code block. The `detail` is
+the source line that caused it, or just `:::` when that line cannot be found.
+
+The two usual causes:
+
+- **`::: button`.** Buttons are not a directive. Write the link and put
+  `{button}` or `{button.secondary}` after it:
+
+  ```markdown
+  [Confirm email](https://app.example.com/confirm?token={{token}}){button}
+
+  [Maybe later](https://example.com/later){button.secondary}
+  ```
+
+- **A typo in the name.** The valid directives are `::: header`,
+  `::: callout`, `::: footer`, `::: hero`, `::: social`, `::: centered`,
+  `::: highlight`, `::: columns` (with `::: column` inside) and
+  `::: accordion`, each closed by a `:::` line, plus the single lines
+  `::: spacer`, `::: divider` and `::: include brand-header`. See [Directives](#directives).
 
 ## Using the SDKs
 
