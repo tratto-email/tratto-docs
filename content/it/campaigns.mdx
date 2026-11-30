@@ -545,6 +545,10 @@ Note sui campi:
   clickRate**, mai stimati: `openRate` è `opened / (total - untracked)`.
   Contarli abbasserebbe i tassi per persone che di proposito non misuriamo. La
   chiave `untracked` dentro `rates` è quello stesso conteggio, non un tasso
+- Un destinatario che fa opt-out dopo aver ricevuto la campagna resta nel
+  denominatore, ma dall'opt-out in poi le sue aperture e i suoi clic non vengono
+  più registrati. Per questo i tassi di apertura e di clic possono calare
+  leggermente
 - `stats.variants` e `rates.variants` compaiono solo su una campagna che ha
   fatto un [test A/B sull'oggetto](#ab-test)
 - **Non esiste** un campo `complained`, né `totalSent`

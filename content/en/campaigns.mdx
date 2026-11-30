@@ -532,6 +532,9 @@ Field notes:
   `openRate` is `opened / (total - untracked)`. Counting them would push the
   rates down for people we deliberately do not measure. The `untracked` key
   inside `rates` is that same count, not a rate
+- A recipient who opts out after the campaign reached them stays in the
+  denominator, but from the opt-out on their opens and clicks are no longer
+  recorded. Open and click rates can dip slightly as a result
 - `stats.variants` and `rates.variants` appear only on a campaign that ran an
   [A/B subject test](#ab-test)
 - There is **no `complained`** field, and no `totalSent`

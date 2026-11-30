@@ -86,7 +86,9 @@ curl "https://api.tratto.email/v1/contacts?status=subscribed&limit=50" \
 
 `pagination.total` è il numero di contatti che soddisfano i filtri, non solo
 quelli della pagina. `trackingOptOut` indica se il destinatario ha chiesto di
-non essere tracciato — vedi [Privacy](/it/docs/privacy).
+non essere tracciato. Da quel momento le sue aperture e i suoi clic non vengono
+più registrati, anche sulle email ricevute prima dell'opt-out. Vedi
+[Privacy](/it/docs/privacy).
 
 ## Importa Contatti da CSV
 
@@ -233,7 +235,9 @@ quello Python `custom_fields`.
 
 Non esiste un endpoint di eliminazione. Un contatto si disattiva portandolo allo
 status `unsubscribed`, che ne conserva il record mantenendolo soppresso: un
-contatto eliminato potrebbe essere reimportato e ricevere email per errore.
+contatto eliminato potrebbe essere reimportato e ricevere email per errore. Se il
+record di un contatto non esiste più, aperture e clic sulle email che aveva
+ricevuto non vengono registrati.
 
 **cURL**
 ```bash
