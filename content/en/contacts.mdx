@@ -84,8 +84,9 @@ curl "https://api.tratto.email/v1/contacts?status=subscribed&limit=50" \
 ```
 
 `pagination.total` is the count of contacts matching the filters, not just the
-page. `trackingOptOut` reports whether the recipient asked not to be tracked —
-see [Privacy](/en/docs/privacy).
+page. `trackingOptOut` reports whether the recipient asked not to be tracked. From
+that moment their opens and clicks are no longer recorded, including on emails
+they received before the opt-out. See [Privacy](/en/docs/privacy).
 
 ## Import Contacts from CSV
 
@@ -229,7 +230,9 @@ data is simply gone. The Node SDK calls it `customFields`, the Python SDK
 
 There is no delete endpoint. A contact is deactivated by moving it to the
 `unsubscribed` status, which keeps the record so it stays suppressed. A deleted
-contact could be re-imported and mailed again by mistake.
+contact could be re-imported and mailed again by mistake. If a contact record
+no longer exists, opens and clicks on emails it received earlier are not
+recorded.
 
 **cURL**
 ```bash
