@@ -124,6 +124,12 @@ to several addresses (`to`, `cc`, `bcc`). That email can produce several
 one `complained` event for each, and each matching contact is suppressed.
 `delivered` is always one event per email.
 
+For `opened` and `clicked`, `recipient` is the address the email was sent to.
+Tratto tracks only campaign and flow emails, which have a single `to`, so there
+is one address to report. Requires API 0.41.0 or later; before that, these two
+events carried the email id in `recipient`. If Tratto cannot resolve the
+address, `recipient` is an empty string: match on `emailId` in that case.
+
 ## The bounced event
 
 `bounced` says that the receiving mail server refused the message. One email

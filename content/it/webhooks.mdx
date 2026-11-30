@@ -124,6 +124,13 @@ spam può riguardare più destinatari dello stesso dominio: ricevi un evento
 `complained` per ognuno e ogni contatto corrispondente viene messo in
 soppressione. `delivered` resta sempre un solo evento per email.
 
+Per `opened` e `clicked`, `recipient` è l'indirizzo a cui hai inviato l'email.
+Tratto traccia solo le email di campagne e flussi, che hanno un solo `to`,
+quindi l'indirizzo da riportare è uno. Richiede l'API 0.41.0 o successiva:
+prima questi due eventi avevano in `recipient` l'id dell'email. Se Tratto non
+riesce a risalire all'indirizzo, `recipient` è una stringa vuota: in quel caso
+usa `emailId`.
+
 ## Evento bounced
 
 `bounced` dice che il server di posta del destinatario ha rifiutato il
