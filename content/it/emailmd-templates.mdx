@@ -117,6 +117,31 @@ Acme Inc — Milano
   link di disiscrizione e informazioni aziendali.
 - **`::: include brand-header`**: il [logo del workspace](#il-logo-del-workspace),
   in una banda di intestazione. Una riga sola, senza `:::` di chiusura.
+- **`::: hero`**: una banda a tutta larghezza con testo centrato e bottoni,
+  sul colore del brand. Se scrivi l'URL di un'immagine dopo il nome, per
+  esempio `::: hero https://example.com/cover.png`, diventa lo sfondo.
+- **`::: social`**: una riga di icone social, costruita da una lista di link.
+  Le reti che hanno un'icona e il `422` per le altre sono descritti in
+  [Immagini](/it/docs/images#come-si-inserisce-unimmagine-in-un-template).
+
+```markdown
+::: hero
+# Saldi di primavera
+Solo per due settimane.
+
+[Vai al negozio](https://example.com/shop){button}
+:::
+
+::: social
+- [LinkedIn](https://www.linkedin.com/company/acme)
+- [GitHub](https://github.com/acme)
+:::
+```
+
+Il renderer conosce anche `::: centered`, `::: highlight`, `::: columns` (con
+dentro dei blocchi `::: column`) e `::: accordion`. Qualsiasi altro nome non è
+una direttiva: la riga resta nell'email come testo (vedi
+[`unrendered_directive`](#direttive-che-finiscono-nellemail-come-testo)).
 
 ### Il logo del workspace
 
@@ -155,6 +180,11 @@ Trasforma qualsiasi link in un bottone call-to-action con l'attributo
 
 [Scopri di più](https://example.com){button.secondary}
 ```
+
+Un bottone è sempre un link seguito da `{button}` o `{button.secondary}`.
+La direttiva `::: button` non esiste: se la scrivi, i due punti arrivano al
+destinatario come testo e il template segnala un avviso
+[`unrendered_directive`](#direttive-che-finiscono-nellemail-come-testo).
 
 ### Variabili
 
@@ -381,15 +411,99 @@ Quelli che incontrerai più spesso:
 - **`Unknown partial "brand-header"`**: il documento include il logo ma il
   workspace non ne ha caricato uno. Al suo posto non compare niente.
 
-Solo due situazioni rifiutano la richiesta, entrambe con `VALIDATION_ERROR`
+Tre situazioni rifiutano la richiesta, tutte con `VALIDATION_ERROR`
 (422):
 
 - **Markdown vuoto** — `"markdown must not be empty."`
 - **Campi in conflitto** — `markdown` insieme a `html`, sui template o su
   `POST /v1/emails`.
+- **Un link in `::: social` verso una rete per cui Tratto non ha un'icona**,
+  per esempio Pinterest: `Social network "pinterest" has no Tratto icon; use a
+  plain text link instead.` Le reti supportate e come usare icone tue sono in
+  [Immagini](/it/docs/images#come-si-inserisce-unimmagine-in-un-template).
 
 Vedi [Codici di Errore](/it/docs/error-codes#errori-di-validazione) per i
 payload.
+
+## Avvisi sul contenuto
+
+I warning di render segnalano il markdown che il renderer non è riuscito a
+gestire. Gli avvisi sul contenuto segnalano invece contenuto che è stato
+renderizzato ma è comunque sbagliato. Ogni risposta che restituisce un template
+o una campagna completi li riporta in `contentWarnings`, una lista di oggetti
+`{ code, detail }` in cui `detail` è il frammento esatto che ha fatto scattare
+la regola. Le risposte di elenco non li includono. Vengono calcolati quando
+leggi il template, non vengono mai salvati e sono solo consigli: nessuno blocca
+un salvataggio o un invio, e il tuo contenuto non viene mai riscritto.
+
+| `code` | Cosa significa |
+|---|---|
+| `subject_variable` | Una variabile nell'oggetto della campagna che l'invio non compila. |
+| `unknown_variable` | Una variabile nel corpo di una campagna che l'invio non compila. Le campagne compilano `{{email}}`, `{{firstName}}`, `{{lastName}}` e `{{unsubscribe_url}}`; tutto il resto diventa una stringa vuota. |
+| `missing_unsubscribe_url` | Il corpo di una campagna non contiene `{{unsubscribe_url}}`. Il footer di disiscrizione viene aggiunto comunque, quindi il destinatario può sempre disiscriversi. |
+| `placeholder_link` | Un link a `#`, `example.com` (o `.org`, `.net`), `localhost` o `127.0.0.1`. |
+| `missing_brand_header` | Il workspace ha un logo, ma nel markdown manca la riga `::: include brand-header`. |
+| `image_without_alt` | Un'immagine senza testo alternativo. Vedi [Immagini](/it/docs/images). |
+| `single_brace_variable` | Testo scritto fra graffe singole, che il renderer ha eliminato. |
+| `unrendered_directive` | Una riga `:::` che il renderer non ha riconosciuto, rimasta nell'email come testo. |
+
+Gli ultimi due valgono solo per template e campagne in Markdown. L'elenco dei
+codici può crescere: se il tuo codice legge `contentWarnings`, mostra o
+registra nei log un `code` che non conosce, invece di andare in errore.
+
+### Testo eliminato dalle graffe singole
+
+Richiede l'API 0.41.0 o successiva.
+
+In Markdown, `{...}` dopo un titolo, un link o un altro elemento inline viene
+letto come lista di attributi, non come testo. Quindi `# Ciao {firstName}`
+diventa un titolo con scritto solo "Ciao", e il renderer non segnala niente.
+Lo stesso errore nella destinazione di un link, per esempio
+`[Disiscriviti]({unsubscribe})`, produce un link a `%7Bunsubscribe%7D`, che
+non porta da nessuna parte.
+
+`single_brace_variable` scatta quando un frammento `{nome}` compare nell'HTML
+renderizzato meno volte che nel markdown, oppure quando la destinazione di un
+link contiene un `{...}` codificato con il percent-encoding. Il `detail` è il
+frammento, o la destinazione del link. Le graffe dentro il codice inline e i
+blocchi di codice vengono ignorate, così come gli attributi `{button}` e
+`{fallback}`.
+
+Quasi sempre la soluzione è usare le graffe doppie, che sono la sintassi delle
+variabili:
+
+```markdown
+# Ciao {{firstName}}
+
+[Disiscriviti]({{unsubscribe_url}})
+```
+
+### Direttive che finiscono nell'email come testo
+
+Richiede l'API 0.41.0 o successiva.
+
+Una riga `:::` con un nome che il renderer non conosce non è un errore: resta
+nell'email come testo, due punti compresi. `unrendered_directive` scatta quando
+`:::` compare nell'HTML renderizzato fuori da un blocco di codice. Il `detail`
+è la riga del markdown che l'ha prodotto, oppure solo `:::` quando quella riga
+non si trova.
+
+Le due cause tipiche:
+
+- **`::: button`.** I bottoni non sono una direttiva. Scrivi il link e
+  aggiungi `{button}` o `{button.secondary}` subito dopo:
+
+  ```markdown
+  [Conferma email](https://app.example.com/confirm?token={{token}}){button}
+
+  [Magari dopo](https://example.com/later){button.secondary}
+  ```
+
+- **Un errore di battitura nel nome.** Le direttive valide sono
+  `::: header`, `::: callout`, `::: footer`, `::: hero`, `::: social`,
+  `::: centered`, `::: highlight`, `::: columns` (con dentro `::: column`) e
+  `::: accordion`, ognuna chiusa da una riga `:::`, più la riga singola
+  `::: include brand-header`. Vedi [Direttive](#direttive).
 
 ## Con gli SDK
 
