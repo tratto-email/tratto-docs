@@ -174,12 +174,18 @@ The dashboard builder's branch step sets `conditionField`, `conditionOperator` a
 | Config key | Required | Notes |
 |---|---|---|
 | `action` | No, defaults to `set_field` | `set_field`, `add_tag`, `remove_tag` |
-| `field`, `value` | For `set_field` | Sets an arbitrary field on the contact |
+| `field`, `value` | For `set_field` | `field` is `firstName`, `lastName`, `customFields.<key>`, or `status` with `value` set to `unsubscribed` |
 | `tag` | For `add_tag`/`remove_tag` | Tag name to add or remove |
 
 ```json
 { "id": "s3", "type": "update_contact", "config": { "action": "add_tag", "tag": "nurtured" } }
 ```
+
+`set_field` cannot change anything else. A step that names another field (`email`, `trackingOptOut`, `tags`, or `status` with any value other than `unsubscribed`) is refused with 422 `VALIDATION_ERROR` when you save the flow, with the error on `/steps/N/config/field`. A step with no `field` yet is accepted and skipped when it runs.
+
+Setting `status` to `unsubscribed` also records `unsubscribedAt`, as [`PATCH /v1/contacts/:id`](/en/docs/contacts) does. A contact that is `bounced` or `complained` is never changed by the step: the flow moves on and the contact keeps its status.
+
+A flow saved before this rule existed may still name another field. When the step runs it is skipped without writing anything, and the flow continues with the next step.
 
 ### `webhook_call`
 
@@ -361,7 +367,7 @@ Anything that's "when X happens to a contact, do Y over time" — without you wr
 
 **Sales handoff on high intent.** Tag a contact `pricing-page-viewed-3x` (from your own tracking) and use a `webhook_call` step to ping a Slack channel or CRM the moment it happens — the flow becomes the trigger for a human process, not just more email.
 
-**Data hygiene.** Tag contacts entering a specific state (`trial-expired`, `payment-failed`) and use `update_contact` steps to normalize a `lifecycle_stage` field, so segmentation elsewhere in the product (audiences, campaigns) stays consistent without a manual cleanup pass.
+**Data hygiene.** Tag contacts entering a specific state (`trial-expired`, `payment-failed`) and use `update_contact` steps to normalize a `customFields.lifecycle_stage` field, so segmentation elsewhere in the product (audiences, campaigns) stays consistent without a manual cleanup pass.
 
 ## Best Practices
 

@@ -174,12 +174,18 @@ Lo step branch del builder nella dashboard imposta `conditionField`, `conditionO
 | Chiave config | Obbligatoria | Note |
 |---|---|---|
 | `action` | No, default `set_field` | `set_field`, `add_tag`, `remove_tag` |
-| `field`, `value` | Per `set_field` | Imposta un campo arbitrario sul contatto |
+| `field`, `value` | Per `set_field` | `field` è `firstName`, `lastName`, `customFields.<key>`, oppure `status` con `value` uguale a `unsubscribed` |
 | `tag` | Per `add_tag`/`remove_tag` | Nome del tag da aggiungere o rimuovere |
 
 ```json
 { "id": "s3", "type": "update_contact", "config": { "action": "add_tag", "tag": "nurtured" } }
 ```
+
+`set_field` non può modificare altro. Se uno step indica un altro campo (`email`, `trackingOptOut`, `tags`, oppure `status` con un valore diverso da `unsubscribed`), il salvataggio del flusso risponde 422 `VALIDATION_ERROR`, con l'errore su `/steps/N/config/field`. Uno step senza `field` viene accettato come bozza e saltato quando gira.
+
+Impostare `status` a `unsubscribed` registra anche `unsubscribedAt`, come fa [`PATCH /v1/contacts/:id`](/it/docs/contacts). Un contatto `bounced` o `complained` non viene mai modificato dallo step: il flusso prosegue e il contatto mantiene il suo status.
+
+Un flusso salvato prima di questa regola può ancora indicare un altro campo. Quando lo step gira viene saltato senza scrivere nulla, e il flusso prosegue con lo step successivo.
 
 ### `webhook_call`
 
@@ -362,7 +368,7 @@ Qualsiasi cosa del tipo "quando succede X a un contatto, fai Y nel tempo" — se
 
 **Passaggio alle vendite su alto intento.** Tagga un contatto `pricing-page-viewed-3x` (dal tuo tracking) e usa uno step `webhook_call` per avvisare un canale Slack o il CRM nel momento in cui succede — il flusso diventa il trigger per un processo umano, non solo altra email.
 
-**Igiene dei dati.** Tagga i contatti che entrano in uno stato specifico (`trial-expired`, `payment-failed`) e usa step `update_contact` per normalizzare un campo `lifecycle_stage`, così la segmentazione altrove nel prodotto (audience, campagne) resta coerente senza un passaggio di pulizia manuale.
+**Igiene dei dati.** Tagga i contatti che entrano in uno stato specifico (`trial-expired`, `payment-failed`) e usa step `update_contact` per normalizzare il campo `customFields.lifecycle_stage`, così la segmentazione altrove nel prodotto (audience, campagne) resta coerente senza un passaggio di pulizia manuale.
 
 ## Best Practice
 

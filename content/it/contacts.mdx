@@ -140,6 +140,8 @@ curl https://api.tratto.email/v1/contacts/import/imp_abc123 \
 
 Ogni voce di `errors` indica il numero di riga e il motivo; l'indirizzo non è incluso. Il numero di riga conta le righe di dati dopo l'intestazione, in ordine, e le righe vuote vengono saltate. Vengono conservati solo i primi 20 errori, quindi per il totale usa `failedRows`. `errors` si popola al termine del job.
 
+Prima del controllo, all'indirizzo di ogni riga vengono tolti gli spazi iniziali e finali e viene portato in minuscolo. Poi vale la stessa regola di `POST /v1/contacts`: al massimo 254 caratteri, la parte locale (prima della `@`) non può iniziare o finire con un punto né contenere due punti di fila, e il dominio deve essere in ASCII. Un dominio internazionalizzato va scritto in punycode (`xn--bcher-kva.de`, non `bücher.de`). Una riga che non passa il controllo entra nel conteggio di `failedRows` e compare come `Row N: invalid email`. Gli indirizzi con il `+`, come `anna+news@example.com`, sono accettati.
+
 Un indirizzo che è già tra i tuoi contatti, o che compare prima nello stesso file, viene rifiutato come `duplicate email`. Un record esistente non viene modificato.
 
 ## Aggiorna un Contatto
