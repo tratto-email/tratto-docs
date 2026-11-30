@@ -118,7 +118,7 @@ Acme Inc — Milano
 - **`::: include brand-header`**: il [logo del workspace](#il-logo-del-workspace),
   in una banda di intestazione. Una riga sola, senza `:::` di chiusura.
 - **`::: hero`**: una banda a tutta larghezza con testo centrato e bottoni,
-  sul colore del brand. Se scrivi l'URL di un'immagine dopo il nome, per
+  sul colore dei bottoni del tuo tema. Se scrivi l'URL di un'immagine dopo il nome, per
   esempio `::: hero https://example.com/cover.png`, diventa lo sfondo.
 - **`::: social`**: una riga di icone social, costruita da una lista di link.
   Le reti che hanno un'icona e il `422` per le altre sono descritti in
@@ -139,7 +139,9 @@ Solo per due settimane.
 ```
 
 Il renderer conosce anche `::: centered`, `::: highlight`, `::: columns` (con
-dentro dei blocchi `::: column`) e `::: accordion`. Qualsiasi altro nome non è
+dentro dei blocchi `::: column`) e `::: accordion`, più due righe singole senza
+`:::` di chiusura: `::: spacer` (eventualmente seguito da un'altezza) e
+`::: divider`. Qualsiasi altro nome non è
 una direttiva: la riga resta nell'email come testo (vedi
 [`unrendered_directive`](#direttive-che-finiscono-nellemail-come-testo)).
 
@@ -502,8 +504,8 @@ Le due cause tipiche:
 - **Un errore di battitura nel nome.** Le direttive valide sono
   `::: header`, `::: callout`, `::: footer`, `::: hero`, `::: social`,
   `::: centered`, `::: highlight`, `::: columns` (con dentro `::: column`) e
-  `::: accordion`, ognuna chiusa da una riga `:::`, più la riga singola
-  `::: include brand-header`. Vedi [Direttive](#direttive).
+  `::: accordion`, ognuna chiusa da una riga `:::`, più le righe singole
+  `::: spacer`, `::: divider` e `::: include brand-header`. Vedi [Direttive](#direttive).
 
 ## Con gli SDK
 

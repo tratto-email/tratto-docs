@@ -115,7 +115,7 @@ Acme Inc — Milano
 - **`::: include brand-header`**: the [workspace logo](#the-workspace-logo),
   in a header band. A single line, with no closing `:::`.
 - **`::: hero`**: a full-width band with centred text and buttons, on the
-  brand colour. Put an image URL after the name, as in
+  button colour of your theme. Put an image URL after the name, as in
   `::: hero https://example.com/cover.png`, to use it as the background.
 - **`::: social`**: a row of social icons, built from a list of links. The
   networks with an icon and the `422` for the others are described in
@@ -136,7 +136,9 @@ Two weeks only.
 ```
 
 The renderer also knows `::: centered`, `::: highlight`, `::: columns` (with
-`::: column` blocks inside) and `::: accordion`. Any other name is not a
+`::: column` blocks inside) and `::: accordion`, plus two single lines with no
+closing `:::`: `::: spacer` (optionally followed by a height) and
+`::: divider`. Any other name is not a
 directive: the line stays in the email as text (see
 [`unrendered_directive`](#directives-that-reach-the-email-as-text)).
 
@@ -484,8 +486,8 @@ The two usual causes:
 - **A typo in the name.** The valid directives are `::: header`,
   `::: callout`, `::: footer`, `::: hero`, `::: social`, `::: centered`,
   `::: highlight`, `::: columns` (with `::: column` inside) and
-  `::: accordion`, each closed by a `:::` line, plus the single line
-  `::: include brand-header`. See [Directives](#directives).
+  `::: accordion`, each closed by a `:::` line, plus the single lines
+  `::: spacer`, `::: divider` and `::: include brand-header`. See [Directives](#directives).
 
 ## Using the SDKs
 
