@@ -77,8 +77,12 @@ loro copia e continuano a partire.
 
 `replyTo` imposta l'header Reply-To di ogni email che la campagna invia,
 compresi gli invii di test. Accetta **un solo indirizzo**, e non serve un
-dominio verificato: viene solo controllato che sia un'email valida, e un
-indirizzo malformato restituisce 422.
+dominio verificato: va bene qualsiasi email valida, e un indirizzo malformato
+restituisce 422.
+
+C'è un'eccezione: un indirizzo su `tratto.email` o su un suo sottodominio
+viene rifiutato con `422 VALIDATION_ERROR`, sia in `POST` sia in `PATCH`, a
+meno che quel dominio non sia verificato nel tuo workspace.
 
 - **Lo imposti** con `POST /v1/campaigns` o `PATCH /v1/campaigns/:id`.
 - **Lo togli** con `"replyTo": null` in `PATCH /v1/campaigns/:id`.
@@ -107,9 +111,13 @@ successiva, o `tratto-email` 2.5.0 o successiva (`reply_to`). Via HTTP
 funziona con qualsiasi client.
 
 Nella dashboard, il builder della campagna ha il campo **Rispondi a**, già
-compilato con il Reply-To del tuo mittente marketing. Puoi cambiarlo, oppure
-svuotarlo e la campagna non avrà un Reply-To. Finché la campagna è in bozza,
-dalla sua pagina di dettaglio puoi ancora cambiarlo o toglierlo.
+compilato con il Reply-To del tuo mittente marketing. Scegli l'indirizzo da un
+elenco con gli indirizzi mittente del tuo workspace, oppure **Nessun
+Reply-To**. L'ultima opzione, **Altro indirizzo**, ti lascia scrivere
+qualsiasi indirizzo. Se l'indirizzo che scegli non è su uno dei tuoi domini
+verificati, la dashboard ti mostra un avviso, ma l'indirizzo viene comunque
+accettato. Finché la campagna è in bozza, dalla sua pagina di dettaglio puoi
+ancora cambiarlo o toglierlo.
 
 ## Test A/B sull'oggetto [#ab-test]
 

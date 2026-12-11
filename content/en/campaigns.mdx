@@ -76,7 +76,11 @@ campaigns created before this gate existed keep their copy and still send.
 
 `replyTo` sets the Reply-To header of every email the campaign sends, test
 sends included. It takes **one address**, and the address needs no verified
-domain: it is only checked to be a valid email, and a malformed one is a 422.
+domain: any valid email is accepted, and a malformed one is a 422.
+
+One exception: an address on `tratto.email` or any of its subdomains is
+refused with `422 VALIDATION_ERROR`, on both `POST` and `PATCH`, unless that
+domain is verified in your own workspace.
 
 - **Set it** on `POST /v1/campaigns` or `PATCH /v1/campaigns/:id`.
 - **Remove it** with `"replyTo": null` on `PATCH /v1/campaigns/:id`.
@@ -104,9 +108,12 @@ or `tratto-email` 2.5.0 or later (`reply_to`). Over HTTP it works with any
 client.
 
 In the dashboard, the campaign builder has a **Reply-To** field, prefilled
-with the Reply-To of your marketing sender. Change it, or clear it and the
-campaign has no Reply-To. On the detail page of a draft campaign you can still
-change or clear it.
+with the Reply-To of your marketing sender. You pick the address from a list
+of your workspace's sender addresses, or choose **No Reply-To**. The last
+option, **Other address**, lets you type any address. If the address you
+choose is not on one of your verified domains, the dashboard shows a warning,
+but the address is still accepted. On the detail page of a draft campaign you
+can still change or clear it.
 
 ## A/B Subject Test [#ab-test]
 
