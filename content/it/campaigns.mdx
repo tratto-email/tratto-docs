@@ -82,8 +82,10 @@ indirizzo malformato restituisce 422.
 
 - **Lo imposti** con `POST /v1/campaigns` o `PATCH /v1/campaigns/:id`.
 - **Lo togli** con `"replyTo": null` in `PATCH /v1/campaigns/:id`.
-- **Lo leggi** con `GET /v1/campaigns/:id`: trovi l'indirizzo, oppure `null`
-  se la campagna non ne ha uno.
+- **Lo leggi** nella risposta di `GET /v1/campaigns/:id` e
+  `PATCH /v1/campaigns/:id`: trovi l'indirizzo, oppure `null` se la campagna
+  non ne ha uno. Il `201` di `POST /v1/campaigns` restituisce solo l'`id`,
+  quindi chiama `GET` per leggere il valore che ha ricevuto una nuova campagna.
 
 Se crei una campagna **senza `fromEmail`** e senza `replyTo`, eredita il
 `replyTo` del mittente marketing del workspace, se ne ha uno. Come il

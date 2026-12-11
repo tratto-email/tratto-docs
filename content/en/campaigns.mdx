@@ -80,8 +80,10 @@ domain: it is only checked to be a valid email, and a malformed one is a 422.
 
 - **Set it** on `POST /v1/campaigns` or `PATCH /v1/campaigns/:id`.
 - **Remove it** with `"replyTo": null` on `PATCH /v1/campaigns/:id`.
-- **Read it** on `GET /v1/campaigns/:id`: the address, or `null` when the
-  campaign has none.
+- **Read it** in the response of `GET /v1/campaigns/:id` and
+  `PATCH /v1/campaigns/:id`: the address, or `null` when the campaign has
+  none. The `201` of `POST /v1/campaigns` returns only the `id`, so call `GET`
+  to read the value a new campaign got.
 
 When you create a campaign **without `fromEmail`** and without `replyTo`, it
 inherits the `replyTo` of the workspace marketing sender, if that sender has
