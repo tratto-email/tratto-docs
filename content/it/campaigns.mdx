@@ -1,7 +1,7 @@
 ---
 title: "Campagne: Draft, Programma e Invia"
 description: Crea e invia campagne email alle audience
-updatedAt: 2026-10-24
+updatedAt: 2026-12-11
 ---
 
 Una **campagna** è una trasmissione email una tantum a un'audience. Crea una campagna, opzionalmente testala, poi inviala a centinaia o migliaia di destinatari.
@@ -48,6 +48,7 @@ Usa `GET /v1/campaigns/{id}` per leggerne status, contenuto e statistiche.
 | `audienceId` | no | **omesso = tutti i contatti del workspace** |
 | `fromName` | no | in mancanza, il mittente marketing del workspace, poi quello generale |
 | `fromEmail` | no | in mancanza, il mittente marketing del workspace, poi quello generale |
+| `replyTo` | no | un indirizzo per l'header Reply-To. Vedi [Reply-To](#reply-to) |
 
 Se né il body né il workspace forniscono un mittente, la richiesta fallisce con
 422 e un messaggio che ti dice di impostare un mittente di default. Il mittente
@@ -71,6 +72,37 @@ Poiché il contenuto viene copiato alla creazione, il controllo non è
 retroattivo: le campagne create prima che questo gate esistesse mantengono la
 loro copia e continuano a partire.
 </Callout>
+
+## Reply-To [#reply-to]
+
+`replyTo` imposta l'header Reply-To di ogni email che la campagna invia,
+compresi gli invii di test. Accetta **un solo indirizzo**, e non serve un
+dominio verificato: viene solo controllato che sia un'email valida, e un
+indirizzo malformato restituisce 422.
+
+- **Lo imposti** con `POST /v1/campaigns` o `PATCH /v1/campaigns/:id`.
+- **Lo togli** con `"replyTo": null` in `PATCH /v1/campaigns/:id`.
+- **Lo leggi** con `GET /v1/campaigns/:id`: trovi l'indirizzo, oppure `null`
+  se la campagna non ne ha uno.
+
+Se crei una campagna **senza `fromEmail`** e senza `replyTo`, eredita il
+`replyTo` del mittente marketing del workspace, se ne ha uno. Come il
+mittente, il valore viene copiato sulla campagna al momento della creazione:
+se poi cambi il mittente marketing non cambia, e non cambia nemmeno con un
+`PATCH` successivo di `fromEmail`. Una campagna creata con un suo `fromEmail`
+riceve solo il `replyTo` che passi tu, oppure nessuno. Vedi
+[Mittenti](/it/docs/senders#marketing).
+
+```bash
+curl -X PATCH https://api.tratto.email/v1/campaigns/camp_xyz789 \
+  -H "Authorization: Bearer tratto_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{"replyTo":"supporto@tuodominio.it"}'
+```
+
+Negli SDK, `replyTo` sulle campagne richiede `@tratto/email` 1.10.0 o
+successiva, o `tratto-email` 2.5.0 o successiva (`reply_to`). Via HTTP
+funziona con qualsiasi client.
 
 ## Test A/B sull'oggetto [#ab-test]
 
@@ -574,7 +606,8 @@ curl "https://api.tratto.email/v1/campaigns?status=completed&limit=50" \
 
 ## Ottieni Dettagli Campagna
 
-Recupera una campagna specifica.
+Recupera una campagna specifica. La risposta include `replyTo`: l'indirizzo,
+oppure `null` se la campagna non ne ha uno.
 
 **cURL**
 ```bash

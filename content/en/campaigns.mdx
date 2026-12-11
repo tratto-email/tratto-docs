@@ -1,7 +1,7 @@
 ---
 title: "Campaigns: Draft, Schedule & Send"
 description: Create and send email campaigns to audiences
-updatedAt: 2026-10-24
+updatedAt: 2026-12-11
 ---
 
 A **campaign** is a one-time email broadcast to an audience. Create a campaign, optionally test it, then send it to hundreds or thousands of recipients.
@@ -49,6 +49,7 @@ and stats.
 | `audienceId` | no | **omitted = every contact in the workspace** |
 | `fromName` | no | falls back to the workspace marketing sender, then to the general default sender |
 | `fromEmail` | no | falls back to the workspace marketing sender, then to the general default sender |
+| `replyTo` | no | one address for the Reply-To header. See [Reply-To](#reply-to) |
 
 If neither the body nor the workspace supplies a sender, the request fails
 with 422 and a message telling you to set a default sender. The sender is
@@ -70,6 +71,35 @@ template is a **404**. Publish it first: see
 Because the content is copied at creation, the check is not retroactive:
 campaigns created before this gate existed keep their copy and still send.
 </Callout>
+
+## Reply-To [#reply-to]
+
+`replyTo` sets the Reply-To header of every email the campaign sends, test
+sends included. It takes **one address**, and the address needs no verified
+domain: it is only checked to be a valid email, and a malformed one is a 422.
+
+- **Set it** on `POST /v1/campaigns` or `PATCH /v1/campaigns/:id`.
+- **Remove it** with `"replyTo": null` on `PATCH /v1/campaigns/:id`.
+- **Read it** on `GET /v1/campaigns/:id`: the address, or `null` when the
+  campaign has none.
+
+When you create a campaign **without `fromEmail`** and without `replyTo`, it
+inherits the `replyTo` of the workspace marketing sender, if that sender has
+one. Like the sender, the value is copied onto the campaign at creation: a
+later change to the marketing sender does not touch it, and neither does a
+later `PATCH` of `fromEmail`. A campaign created with its own `fromEmail` gets
+only the `replyTo` you pass, or none. See [Senders](/en/docs/senders#marketing).
+
+```bash
+curl -X PATCH https://api.tratto.email/v1/campaigns/camp_xyz789 \
+  -H "Authorization: Bearer tratto_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{"replyTo":"support@yourdomain.com"}'
+```
+
+In the SDKs, `replyTo` on campaigns requires `@tratto/email` 1.10.0 or later,
+or `tratto-email` 2.5.0 or later (`reply_to`). Over HTTP it works with any
+client.
 
 ## A/B Subject Test [#ab-test]
 
@@ -560,7 +590,8 @@ curl "https://api.tratto.email/v1/campaigns?status=completed&limit=50" \
 
 ## Get Campaign Details
 
-Retrieve a specific campaign.
+Retrieve a specific campaign. The response includes `replyTo`: the address,
+or `null` when the campaign has none.
 
 **cURL**
 ```bash
