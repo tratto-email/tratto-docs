@@ -46,6 +46,11 @@ or the general default if there is none. The sender is written on the campaign
 when it is created: changing the marketing sender later does not change
 campaigns that already exist. See [Campaigns](/en/docs/campaigns).
 
+A campaign created without `fromEmail` also inherits the `replyTo` of the
+marketing sender, copied at creation like the sender. A campaign with its own
+`fromEmail` keeps its own `replyTo`, or none. See
+[Campaigns](/en/docs/campaigns#reply-to).
+
 The [test send of a template](/en/docs/templates#test-send) uses the same
 sender.
 
@@ -89,12 +94,6 @@ from the transactional sender.
 Omitting `from` in the SDKs requires `@tratto/email` 1.5.0 or newer, or
 `tratto-email` 2.0.0 or newer (`from_`). Over HTTP, `from` can be omitted with any client. See
 [Send Email](/en/docs/send-email).
-
-<Callout>
-The `replyTo` of the marketing sender is saved and returned, but campaigns do
-not set a Reply-To header yet. Flows and single emails without `from` apply
-their sender's `replyTo`.
-</Callout>
 
 ## Rules
 
