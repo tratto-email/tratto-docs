@@ -1,0 +1,84 @@
+---
+title: Notifiche del workspace
+description: L'avviso bounce e il report settimanale che Tratto manda alle persone di un workspace, chi li riceve e come ognuno può disattivarli.
+updatedAt: 2026-12-12
+---
+
+Tratto manda due email sue alle persone di un workspace: un **avviso bounce**
+quando gli hard bounce salgono, e un **report settimanale** con gli invii della
+settimana precedente. Sono attive tutte e due di default. Ognuno può spegnerle
+per sé, e il proprietario decide cosa ricevono tutti finché non scelgono da
+soli.
+
+## Avviso bounce
+
+Tratto controlla ogni workspace una volta all'ora. Un workspace riceve
+l'avviso quando, nelle 24 ore prima del controllo:
+
+- sono partite almeno **100** email, e
+- gli **hard bounce** sono arrivati al **2%** o più.
+
+I soft bounce non contano, e nemmeno gli invii in [modalità test](/it/docs/test-mode)
+o gli invii di prova. Visto che il controllo gira ogni ora, l'avviso può
+arrivare fino a un'ora dopo il superamento della soglia. Un workspace riceve
+**al massimo un avviso ogni 24 ore**, anche se il tasso resta alto più a lungo.
+
+Nell'email trovi quante delle email inviate in quelle 24 ore sono tornate
+indietro con un hard bounce, il tasso che ne risulta e la finestra esatta in
+UTC. Ci sono i link alla dashboard e alla
+[guida alla deliverability](/it/docs/deliverability), che spiega da dove
+arrivano di solito gli indirizzi sbagliati e cosa farne.
+
+## Report settimanale
+
+Ogni **lunedì alle 08:00 ora italiana**, ogni workspace che ha inviato almeno
+un'email la settimana prima riceve un riepilogo di quella settimana. La
+settimana va dal lunedì alla domenica, in **giorni UTC**. Se il workspace non
+ha inviato niente, il report non parte.
+
+Il report ha gli stessi numeri delle [Analytics](/it/docs/analytics), per
+quella settimana:
+
+| Dato | Tasso mostrato |
+|---|---|
+| Inviate | |
+| Consegnate | sulle inviate |
+| Aperte (destinatari unici) | sulle consegnate |
+| Clic (destinatari unici) | sulle aperte |
+| Bounce (soft e hard) | sulle inviate |
+| Complaint | sulle inviate |
+
+## Chi le riceve
+
+Il proprietario e ogni membro attivo del workspace, ognuno all'indirizzo del
+proprio account Tratto, un'email a testa. Gli inviti in attesa non ricevono
+niente. Tutte e due le email sono scritte nella lingua del workspace, e un
+workspace sospeso non le riceve.
+
+## Scegli cosa ricevere
+
+Vai in **Impostazioni** > **Preferenze** > **Le mie notifiche email**. Questa
+sezione c'è per tutti, qualunque sia il tuo ruolo, e quello che scegli vale
+solo per te e solo per questo workspace. Accanto a ogni notifica vedi se segui
+il default del workspace o se hai fatto una scelta tua; **Usa il default del
+workspace** cancella la tua scelta e ti riporta al default.
+
+Il proprietario vede anche **Default del workspace**, subito sotto. Lì decide
+cosa ricevono proprietari e membri finché non fanno una scelta loro. Cambiare
+un default non tocca chi ha già scelto per sé.
+
+## Disiscriviti con un clic
+
+In fondo a ogni avviso bounce e a ogni report settimanale c'è un link per
+disiscriverti. Spegne **quella notifica, per te, in quel workspace**: l'altra
+notifica e le altre persone del workspace restano come sono. I client di posta
+che mostrano un pulsante per disiscriversi con un clic usano lo stesso link.
+Per riattivarla, vai in **Impostazioni** > **Preferenze**.
+
+## Rimozione e nuovo invito
+
+Un membro rimosso dal workspace smette di ricevere tutte e due le email, e le
+sue scelte spariscono insieme alla sua partecipazione. Se viene invitato di
+nuovo e accetta, riparte dai default del workspace, non da quello che aveva
+scelto prima. Vedi [Team](/it/docs/team#rimuovere-un-membro) e
+[Workspace](/it/docs/workspaces#rimuovere-un-membro).

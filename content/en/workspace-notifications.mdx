@@ -1,0 +1,82 @@
+---
+title: Workspace notifications
+description: The bounce alert and the weekly report Tratto emails to the people of a workspace, who receives them and how each person turns them off.
+updatedAt: 2026-12-12
+---
+
+Tratto sends two emails of its own to the people of a workspace: a **bounce
+alert** when hard bounces climb, and a **weekly report** of the previous week's
+sending. Both are on by default. Each person can turn either one off for
+themselves, and the owner sets what everyone receives until they choose.
+
+## Bounce alert
+
+Tratto checks every workspace once an hour. A workspace gets an alert when, in
+the 24 hours before the check:
+
+- at least **100** emails were sent, and
+- **hard bounces** reached **2%** of them or more.
+
+Soft bounces do not count, and neither do sends in [test mode](/en/docs/test-mode)
+or test sends. Because the check runs hourly, an alert can arrive up to an hour
+after the threshold is crossed. A workspace receives **at most one alert every
+24 hours**, however long the rate stays high.
+
+The email says how many of the emails sent in those 24 hours hard bounced, the
+resulting rate, and the exact time window in UTC. It links to the dashboard
+and to the [Deliverability guide](/en/docs/deliverability), which explains
+where bad addresses usually come from and what to do about them.
+
+## Weekly report
+
+Every **Monday at 08:00 Italian time**, each workspace that sent at least one
+email in the previous week receives a summary of that week. The week runs
+from Monday to Sunday in **UTC days**. A workspace that sent nothing that week
+gets no report.
+
+The report has the same figures as [Analytics](/en/docs/analytics), for that
+week:
+
+| Figure | Rate shown |
+|---|---|
+| Sent | |
+| Delivered | over sent |
+| Opens (unique recipients) | over delivered |
+| Clicks (unique recipients) | over opens |
+| Bounces (soft and hard) | over sent |
+| Complaints | over sent |
+
+## Who receives them
+
+The owner and every active member of the workspace, each at the email address
+of their own Tratto account, one email per person. Pending invites receive
+nothing. Both emails are written in the workspace's language, and a suspended
+workspace receives neither.
+
+## Choose what you receive
+
+Go to **Settings** > **Preferences** > **My email notifications**. Every
+person has this section, whatever their role, and what you choose there
+applies only to you and only to this workspace. Each notification shows
+whether you follow the workspace default or have made your own choice; **Use
+the workspace default** drops your choice and puts you back on the default.
+
+The owner also sees **Workspace defaults**, below it. Those set what owners and
+members receive until they make their own choice. Changing a default does not
+touch anyone who already made their own choice.
+
+## Unsubscribe in one click
+
+Every bounce alert and weekly report has an unsubscribe link at the bottom.
+It turns off **that notification, for you, in that workspace**: the other
+notification and the other people of the workspace are not affected. Email
+clients that offer a one-click unsubscribe button use the same link. To turn
+the notification back on, use **Settings** > **Preferences**.
+
+## Removal and re-invite
+
+A member who is removed from the workspace stops receiving both emails, and
+their choices are deleted with their membership. If they are invited again and
+accept, they start from the workspace defaults, not from what they had chosen
+before. See [Team](/en/docs/team#remove-a-member) and
+[Workspaces](/en/docs/workspaces#remove-a-member).
