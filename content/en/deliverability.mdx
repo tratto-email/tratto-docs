@@ -1,7 +1,7 @@
 ---
 title: Deliverability Best Practices
 description: Maximize inbox placement with actionable guidance
-updatedAt: 2026-10-24
+updatedAt: 2026-12-12
 ---
 
 Follow these practices to maximize inbox placement and avoid spam folders.
@@ -87,6 +87,8 @@ curl "https://api.tratto.email/v1/analytics/summary?period=7d" \
 - **Complaint rate:** < 0.1% acceptable
 
 High rates damage sender reputation. Take action immediately.
+
+Tratto also emails the people of the workspace when hard bounces reach 2% of at least 100 sends in the last 24 hours. See [Workspace notifications](/en/docs/workspace-notifications#bounce-alert).
 
 ## 8. Ramping Volume
 
