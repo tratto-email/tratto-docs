@@ -10,6 +10,7 @@
     "authentication",
     "workspaces",
     "team",
+    "workspace-notifications",
     "---Sending Email---",
     "send-email",
     "send-batch",
