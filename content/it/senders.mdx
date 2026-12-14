@@ -45,6 +45,11 @@ o quello generale se manca. Il mittente viene scritto sulla campagna al momento
 della creazione: cambiare il mittente marketing dopo non cambia le campagne già
 create. Vedi [Campagne](/it/docs/campaigns).
 
+Una campagna creata senza `fromEmail` eredita anche il `replyTo` del
+mittente marketing, copiato alla creazione come il mittente. Una campagna con
+un suo `fromEmail` tiene il proprio `replyTo`, oppure nessuno. Vedi
+[Campagne](/it/docs/campaigns#reply-to).
+
 L'[invio di prova di un template](/it/docs/templates#invio-di-test) usa lo stesso mittente.
 
 ### Automazioni
@@ -87,12 +92,6 @@ alcun Reply-To dal mittente transazionale.
 Negli SDK, omettere `from` richiede `@tratto/email` 1.5.0 o successiva, o
 `tratto-email` 2.0.0 o successiva (`from_`). Via HTTP si può omettere con qualsiasi client. Vedi
 [Invia Email](/it/docs/send-email).
-
-<Callout>
-Il `replyTo` del mittente marketing viene salvato e restituito, ma le campagne
-non impostano ancora un header Reply-To. I flow e le singole email senza
-`from` applicano il `replyTo` del loro mittente.
-</Callout>
 
 ## Regole
 
