@@ -1,7 +1,7 @@
 ---
 title: Workspaces
-description: Own several workspaces, switch between them, create and delete a workspace, remove a member.
-updatedAt: 2026-10-24
+description: Own several workspaces, switch between them from the dashboard rail or with keys 1 to 9, create and delete a workspace, remove a member.
+updatedAt: 2026-12-12
 ---
 
 A workspace holds your domains, templates, contacts, campaigns and API keys.
@@ -51,6 +51,45 @@ which workspace it is working on with the `Tratto-Workspace` header (see
 Accepting an invite while you already own a workspace, or belong to one, is
 not an error: you become a member of the new workspace and your session moves
 to it right away. The selector takes you back to the others.
+
+### Workspace rail and number keys
+
+On a desktop screen, when you have two or more workspaces, a rail on the left
+of the sidebar shows one tile per workspace, with the current one marked.
+Click a tile to switch. On a phone the rail slides in with the menu, and the
+selector in the top bar works as before.
+
+The keys **1** to **9** switch to the first nine workspaces in the rail. They
+do nothing while you type in a field, while a dialog is open, or in the flow,
+campaign and template editors. To turn them off, go to **Settings** >
+**Preferences** > **Keyboard shortcuts**. These preferences are personal, so
+you can change them whatever your role in the workspace.
+
+### Where a switch lands
+
+Switching workspace, from the rail or the selector, keeps the section you are
+in: from **Settings** > **Preferences** you land on the same page in the other
+workspace. If you were on a single campaign, email, flow or template, you land
+on that section's list, because the item belongs to the old workspace. The
+audiences list is kept, and from a single audience you land on the audiences
+list. If your
+role in the new workspace cannot open the page, the dashboard takes you to one
+it can. A workspace you have just created opens on **Overview**.
+
+### Workspace colour
+
+Each workspace has a colour that marks its tile in the rail. To pick another
+one, go to **Settings** > **Preferences** > **Workspace colour**. Only you
+see it, in this browser.
+
+### Row density
+
+The **Row density** toggle in the top bar sets the height of rows in lists:
+**Comfortable** (40px) or **Compact** (30px). It applies to the lists of
+emails, campaigns, domains, templates (list view), API keys, contacts,
+audiences and their members, flows, webhooks and webhook deliveries, and only
+to those lists. The toggle is
+shown from 768px wide, and the browser remembers your choice.
 
 <Callout type="info">
 Server integrations use API keys, one per workspace. The routes on this page
