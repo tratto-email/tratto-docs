@@ -598,6 +598,16 @@ Note sui campi:
   fatto un [test A/B sull'oggetto](#ab-test)
 - **Non esiste** un campo `complained`, né `totalSent`
 
+### Risultati per destinatario [#recipients]
+
+Le statistiche sono totali. Per vedere chi ha ricevuto la campagna, chi l'ha
+aperta e chi ha cliccato, elenca le sue email con
+`GET /v1/emails?campaignId=camp_...`: un'email per destinatario, con
+`deliveredAt`, `openedAt`, `clickedAt`, `bouncedAt` e `complainedAt`, senza i
+test-send. Le email vengono cancellate 90 giorni dopo la creazione, quindi dopo
+quel termine la lista è vuota, mentre le statistiche qui sopra restano. Vedi
+[Le email di una campagna](/it/docs/email-status#emails-of-one-campaign).
+
 ## Elenca le Campagne
 
 Ottieni tutte le campagne.

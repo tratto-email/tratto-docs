@@ -364,11 +364,129 @@ You can then:
 - Implement re-engagement campaigns for complained addresses
 - Monitor bounce rates for domain health
 
-## Status Summary API
+## List Emails [#list-emails]
 
-Get aggregate statistics across multiple emails.
+`GET /v1/emails` returns your emails, newest first, one page at a time. For
+aggregate numbers instead of single emails, see [Analytics](/en/docs/analytics).
 
-**Coming soon:** Endpoint to query email statuses by status, date range, or tags.
+**cURL**
+```bash
+curl "https://api.tratto.email/v1/emails?status=bounced&limit=50" \
+  -H "Authorization: Bearer tratto_live_..."
+```
+
+**Query parameters:**
+- `limit`: emails per page, 1 to 100 (default 50)
+- `after`: the `nextCursor` of the previous page
+- `status`: one or more [statuses](#status-definitions), separated by commas
+- `domainId`: only emails sent from this domain
+- `tags`: one or more tags, separated by commas; an email matches if it has any of them
+- `dateFrom`, `dateTo`: only emails created in this range (ISO 8601)
+- `campaignId`: only the emails of one campaign, see [Emails of one campaign](#emails-of-one-campaign)
+- `to`: only the emails sent to one address, see [Emails sent to one address](#emails-sent-to-one-address)
+
+`campaignId` and `to` work alone or together, but not with `status`,
+`domainId`, `tags`, `dateFrom` or `dateTo`: that combination returns
+`422 VALIDATION_ERROR`.
+
+**Response**
+```json
+{
+  "data": [
+    {
+      "id": "email_abc123",
+      "from": "hello@yourdomain.com",
+      "to": ["user@example.com"],
+      "subject": "Our December news",
+      "status": "delivered",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "sentAt": "2026-12-01T09:00:02.000Z",
+      "scheduledAt": null,
+      "deliveredAt": "2026-12-01T09:00:04.000Z",
+      "openedAt": "2026-12-01T10:12:40.000Z",
+      "clickedAt": "2026-12-01T10:13:05.000Z",
+      "trackingEnabled": true,
+      "campaignId": "camp_V1StGXR8_Z5jdHi6B-myT",
+      "contactId": "cont_abc123"
+    }
+  ],
+  "pagination": { "hasMore": true, "nextCursor": "email_abc123" }
+}
+```
+
+To read the next page, pass `nextCursor` as `after`. Stop when `hasMore` is
+`false`.
+
+### Engagement fields [#engagement-fields]
+
+Each email in the list, and the email returned by `GET /v1/emails/{id}`,
+carries what happened to it as timestamps. A field is absent until its event
+happens.
+
+| Field | Description |
+|-------|-------------|
+| `deliveredAt` | When the first delivery event arrived |
+| `openedAt` | When the first open was tracked. Absent on emails whose opens are not tracked |
+| `clickedAt` | When the first click was tracked. Absent on emails whose clicks are not tracked |
+| `bouncedAt` | When the email bounced |
+| `complainedAt` | When the recipient marked the email as spam |
+| `trackingEnabled` | `false` when opens and clicks were not tracked because the contact opted out. Absent on emails that never carried this flag |
+| `campaignId` | The campaign that sent the email, when it came from a campaign |
+| `contactId` | The contact the email was sent to, when it came from a campaign or a flow |
+
+### Emails of one campaign [#emails-of-one-campaign]
+
+With `campaignId`, the list holds one email per recipient of that campaign, so
+you can see who received it, who opened it and who clicked. The campaign's
+[test sends](/en/docs/campaigns#test-send) are left out.
+
+```bash
+curl "https://api.tratto.email/v1/emails?campaignId=camp_V1StGXR8_Z5jdHi6B-myT" \
+  -H "Authorization: Bearer tratto_live_..."
+```
+
+- `campaignId` must be a campaign id (`camp_` followed by 21 characters),
+  otherwise the request returns `422 VALIDATION_ERROR`.
+- A page can hold fewer emails than `limit`, even none, while `hasMore` is
+  `true`. Keep following `nextCursor` until `hasMore` is `false`.
+- Emails are deleted 90 days after they are created, so for an older campaign
+  the list is empty. The campaign's totals stay in
+  [its stats](/en/docs/campaigns#get-campaign-stats).
+- Campaigns send in live mode only, so with a test key the list is empty.
+
+### Emails sent to one address [#emails-sent-to-one-address]
+
+With `to`, the list holds only the emails sent to that address, whether it was
+in `to`, `cc` or `bcc`.
+
+```bash
+curl "https://api.tratto.email/v1/emails?to=user@example.com" \
+  -H "Authorization: Bearer tratto_live_..."
+```
+
+- Pass a full email address. The match is exact and ignores case:
+  `User@Example.com` finds `user@example.com`, while `user@example` or
+  `example.com` find nothing. A value that is not an email address returns
+  `422 VALIDATION_ERROR`.
+- Combined with `campaignId`, it tells you whether that campaign reached that
+  address.
+- The filter relies on a lookup field that Tratto adds to every email it
+  stores. Emails stored before the filter existed receive that field from a
+  one-time update, and an email that has not received it is not found by `to`.
+- Like every email, the ones older than 90 days are no longer there to find.
+
+### In the SDKs
+
+- **Node.js** (`@tratto/email`): `emails.list()` does not send `campaignId` or
+  `to`, and the `EmailSummary` type does not declare the engagement fields.
+  Call the endpoint with `fetch` to use them.
+- **Python** (`tratto-email`): `client.emails.list()` has no argument for
+  `campaignId` or `to`; call the endpoint over HTTP to use them. The response
+  is the API's JSON as a dictionary, so the engagement fields are there.
+- **PHP** (`tratto/email`): `$tratto->emails->list()` sends every key of the
+  array you pass as a query parameter, so
+  `$tratto->emails->list(['campaignId' => 'camp_...', 'to' => 'user@example.com'])`
+  works.
 
 ---
 

@@ -364,11 +364,133 @@ Puoi quindi:
 - Implementare campagne di re-engagement per indirizzi segnalati
 - Monitorare i tassi di rimbalzo per la salute del dominio
 
-## API Riepilogo Status
+## Elenca le Email [#list-emails]
 
-Ottieni statistiche aggregate su più email.
+`GET /v1/emails` restituisce le tue email, dalla più recente, una pagina alla
+volta. Se ti servono numeri aggregati e non le singole email, vedi
+[Analytics](/it/docs/analytics).
 
-**Coming soon:** Endpoint per interrogare gli status email per status, intervallo di date, o tag.
+**cURL**
+```bash
+curl "https://api.tratto.email/v1/emails?status=bounced&limit=50" \
+  -H "Authorization: Bearer tratto_live_..."
+```
+
+**Parametri di query:**
+- `limit`: email per pagina, da 1 a 100 (default 50)
+- `after`: il `nextCursor` della pagina precedente
+- `status`: uno o più [status](#definizioni-dello-status), separati da virgole
+- `domainId`: solo le email inviate da questo dominio
+- `tags`: uno o più tag, separati da virgole; un'email corrisponde se ne ha almeno uno
+- `dateFrom`, `dateTo`: solo le email create in questo intervallo (ISO 8601)
+- `campaignId`: solo le email di una campagna, vedi [Le email di una campagna](#emails-of-one-campaign)
+- `to`: solo le email inviate a un indirizzo, vedi [Le email inviate a un indirizzo](#emails-sent-to-one-address)
+
+`campaignId` e `to` funzionano da soli o insieme, ma non con `status`,
+`domainId`, `tags`, `dateFrom` o `dateTo`: quella combinazione restituisce
+`422 VALIDATION_ERROR`.
+
+**Risposta**
+```json
+{
+  "data": [
+    {
+      "id": "email_abc123",
+      "from": "hello@yourdomain.com",
+      "to": ["user@example.com"],
+      "subject": "Le novità di dicembre",
+      "status": "delivered",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "sentAt": "2026-12-01T09:00:02.000Z",
+      "scheduledAt": null,
+      "deliveredAt": "2026-12-01T09:00:04.000Z",
+      "openedAt": "2026-12-01T10:12:40.000Z",
+      "clickedAt": "2026-12-01T10:13:05.000Z",
+      "trackingEnabled": true,
+      "campaignId": "camp_V1StGXR8_Z5jdHi6B-myT",
+      "contactId": "cont_abc123"
+    }
+  ],
+  "pagination": { "hasMore": true, "nextCursor": "email_abc123" }
+}
+```
+
+Per leggere la pagina successiva passa `nextCursor` come `after`. Fermati
+quando `hasMore` è `false`.
+
+### Campi di engagement [#engagement-fields]
+
+Ogni email della lista, e l'email restituita da `GET /v1/emails/{id}`, riporta
+cosa le è successo sotto forma di timestamp. Un campo manca finché il suo
+evento non avviene.
+
+| Campo | Descrizione |
+|-------|-------------|
+| `deliveredAt` | Quando è arrivato il primo evento di consegna |
+| `openedAt` | Quando è stata tracciata la prima apertura. Manca sulle email di cui non si tracciano le aperture |
+| `clickedAt` | Quando è stato tracciato il primo clic. Manca sulle email di cui non si tracciano i clic |
+| `bouncedAt` | Quando l'email è rimbalzata |
+| `complainedAt` | Quando il destinatario ha segnalato l'email come spam |
+| `trackingEnabled` | `false` quando aperture e clic non sono stati tracciati perché il contatto ha fatto opt-out. Manca sulle email che non hanno mai avuto questo campo |
+| `campaignId` | La campagna che ha inviato l'email, se viene da una campagna |
+| `contactId` | Il contatto a cui è stata inviata l'email, se viene da una campagna o da un flow |
+
+### Le email di una campagna [#emails-of-one-campaign]
+
+Con `campaignId` la lista contiene un'email per ogni destinatario di quella
+campagna: vedi chi l'ha ricevuta, chi l'ha aperta e chi ha cliccato. I
+[test-send](/it/docs/campaigns#invio-di-test) della campagna sono esclusi.
+
+```bash
+curl "https://api.tratto.email/v1/emails?campaignId=camp_V1StGXR8_Z5jdHi6B-myT" \
+  -H "Authorization: Bearer tratto_live_..."
+```
+
+- `campaignId` deve essere un id di campagna (`camp_` seguito da 21
+  caratteri), altrimenti la richiesta restituisce `422 VALIDATION_ERROR`.
+- Una pagina può contenere meno email di `limit`, anche nessuna, mentre
+  `hasMore` è `true`. Continua a seguire `nextCursor` finché `hasMore` non è
+  `false`.
+- Le email vengono cancellate 90 giorni dopo la creazione, quindi per una
+  campagna più vecchia la lista è vuota. I totali della campagna restano nelle
+  [sue statistiche](/it/docs/campaigns#ottieni-statistiche-campagna).
+- Le campagne inviano solo in modalità live, quindi con una chiave di test la
+  lista è vuota.
+
+### Le email inviate a un indirizzo [#emails-sent-to-one-address]
+
+Con `to` la lista contiene solo le email inviate a quell'indirizzo, che fosse
+in `to`, in `cc` o in `bcc`.
+
+```bash
+curl "https://api.tratto.email/v1/emails?to=user@example.com" \
+  -H "Authorization: Bearer tratto_live_..."
+```
+
+- Passa un indirizzo email completo. Il confronto è esatto e ignora maiuscole
+  e minuscole: `User@Example.com` trova `user@example.com`, mentre
+  `user@example` o `example.com` non trovano niente. Un valore che non è un
+  indirizzo email restituisce `422 VALIDATION_ERROR`.
+- Insieme a `campaignId` ti dice se quella campagna ha raggiunto
+  quell'indirizzo.
+- Il filtro si basa su un campo di ricerca che Tratto aggiunge a ogni email che
+  salva. Le email salvate prima che il filtro esistesse ricevono quel campo da
+  un aggiornamento eseguito una sola volta, e un'email che non l'ha ancora
+  ricevuto non viene trovata da `to`.
+- Come tutte le email, quelle più vecchie di 90 giorni non ci sono più.
+
+### Negli SDK
+
+- **Node.js** (`@tratto/email`): `emails.list()` non invia `campaignId` né
+  `to`, e il tipo `EmailSummary` non dichiara i campi di engagement. Per
+  usarli chiama l'endpoint con `fetch`.
+- **Python** (`tratto-email`): `client.emails.list()` non ha argomenti per
+  `campaignId` o `to`; per usarli chiama l'endpoint via HTTP. La risposta è il
+  JSON dell'API come dizionario, quindi i campi di engagement ci sono.
+- **PHP** (`tratto/email`): `$tratto->emails->list()` invia come parametro di
+  query ogni chiave dell'array che passi, quindi
+  `$tratto->emails->list(['campaignId' => 'camp_...', 'to' => 'user@example.com'])`
+  funziona.
 
 ---
 

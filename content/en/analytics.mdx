@@ -16,7 +16,7 @@ curl "https://api.tratto.email/v1/analytics/summary?period=30d" \
 ```
 
 **Query Parameters:**
-- `period`: Time range — `7d`, `30d`, `90d` (default `30d`), `180d`, or `1y`
+- `period`: Time range: `7d`, `30d`, `90d` (default `30d`), `180d`, or `1y`. Which days each period covers is in [Reporting window](#reporting-window)
 
 **Response:**
 ```json
@@ -62,16 +62,18 @@ All rates are **percentages** (`98.5` means 98.5%, not `0.985`).
 |------|-------------|
 | `deliveryRate` | delivered / totalSent |
 | `openRate` | opened / delivered (falls back to totalSent if nothing delivered yet) |
-| `clickRate` | clicked / opened (falls back to totalSent) |
+| `clickRate` | clicked / opened (falls back to totalSent when nothing was opened) |
 | `bounceRate` | bounced / totalSent |
 
 These are workspace-wide rates. For one campaign, including the per-subject results of an [A/B subject test](/en/docs/campaigns#ab-test), use `GET /v1/campaigns/:id/stats`: its open and click rates leave out recipients who opted out of tracking.
+
+On `180d` and `1y` a rate can go above 100%: those periods count every event on the day it happened (see [Reporting window](#reporting-window)), so opens and clicks of emails sent before the window are counted while their sends are not.
 
 Every Monday, the [weekly report](/en/docs/workspace-notifications#weekly-report) emails these figures and rates for the previous week, Monday to Sunday in UTC days.
 
 ## Timeseries Data
 
-Get daily breakdown of metrics.
+Get the same metrics, one point per day.
 
 **cURL**
 ```bash
@@ -79,29 +81,113 @@ curl "https://api.tratto.email/v1/analytics/timeseries?period=7d" \
   -H "Authorization: Bearer tratto_live_..."
 ```
 
+**Query Parameters:**
+- `period`: `7d`, `30d`, `90d` (default `30d`), `180d`, or `1y`
+- `compare`: `previous` to also get the period before, see [Compare with the previous period](#compare-with-the-previous-period)
+
 **Response:**
 ```json
 {
   "data": [
     {
-      "date": "2026-07-30",
-      "sent": 5000,
-      "delivered": 4950,
-      "opened": 2475,
-      "bounced": 40
-    },
-    {
-      "date": "2026-07-29",
+      "date": "2026-12-09",
       "sent": 4800,
       "delivered": 4752,
       "opened": 2376,
-      "bounced": 38
+      "bounced": 38,
+      "clicked": 712,
+      "complained": 3
+    },
+    {
+      "date": "2026-12-10",
+      "sent": 5000,
+      "delivered": 4950,
+      "opened": 2475,
+      "bounced": 40,
+      "clicked": 742,
+      "complained": 5
     }
   ]
 }
 ```
 
-Note the narrower shape than the summary endpoint: `sent`/`delivered`/`opened`/`bounced` only, no `clicked` or `complained` per day.
+Points are in ascending date order, oldest first. `date` is a UTC day.
+
+Each point has `sent`, `delivered`, `opened`, `bounced`, `clicked` and
+`complained`. `clicked` counts the emails with at least one click and
+`complained` the emails marked as spam. On `7d`, `30d` and `90d` both are
+counted on the day the email was created, which for an email sent right away
+is the day it was sent; on `180d` and `1y`, on the day of the click or the
+complaint.
+
+On `7d`, `30d` and `90d` there is one point for every day of the period, with
+zeros on days without emails. On `180d` and `1y` a day with no data has no
+point.
+
+In the SDKs: the Python `client.analytics.get_timeseries()` and the PHP
+`getTimeseries()` return the points as the API sends them, `clicked` and
+`complained` included. In Node.js, `analytics.getTimeseries()` returns them
+too, but the `TimeseriesPoint` type does not declare `clicked` and
+`complained`.
+
+### Compare with the previous period [#compare-with-the-previous-period]
+
+Add `compare=previous` to get, next to `data`, the same number of days just
+before the period, in `previous`:
+
+```bash
+curl "https://api.tratto.email/v1/analytics/timeseries?period=7d&compare=previous" \
+  -H "Authorization: Bearer tratto_live_..."
+```
+
+```json
+{
+  "data": [
+    { "date": "2026-12-09", "sent": 4800, "delivered": 4752, "opened": 2376, "bounced": 38, "clicked": 712, "complained": 3 }
+  ],
+  "previous": [
+    { "date": "2026-12-02", "sent": 4500, "delivered": 4450, "opened": 2200, "bounced": 41, "clicked": 650, "complained": 4 }
+  ]
+}
+```
+
+The example shows one point per array; a real `7d` response has seven in each.
+
+- `previous` has the same length and order as `data`, and each point carries
+  its own date.
+- The last point of `data` is today, a partial day, while its matching point
+  in `previous` is a complete day. Keep that in mind before comparing the two.
+- `compare=previous` works on the timeseries only, with `period=7d` or
+  `period=30d`, and only on live data. With `90d`, `180d` or `1y`, or with a
+  test key, the request returns `422 VALIDATION_ERROR`: on `90d` the previous
+  period would go past the 90 days emails are kept, and test emails are
+  deleted after 7 days.
+- The comparison reads twice as many days, so a period that works on its own
+  can return [`ANALYTICS_RANGE_TOO_LARGE`](#too-many-emails-in-the-period)
+  with `compare`.
+
+The SDKs have no parameter for `compare`: call the endpoint over HTTP to use
+it.
+
+### Too many emails in the period [#too-many-emails-in-the-period]
+
+On `7d`, `30d` and `90d` the numbers are computed when you ask. If the period
+holds too many emails for that, the summary and the timeseries return
+`422 ANALYTICS_RANGE_TOO_LARGE`:
+
+```json
+{
+  "error": {
+    "code": "ANALYTICS_RANGE_TOO_LARGE",
+    "message": "Too many emails in the '90d' period to compute analytics on request.",
+    "docs": "https://docs.tratto.email/en/docs/error-codes",
+    "suggestion": "Use a shorter period."
+  }
+}
+```
+
+Retrying the same request does not help. Ask for a shorter period, or drop
+`compare=previous` if you sent it.
 
 ## Top Clicked Links
 
@@ -151,10 +237,12 @@ aggregate that contains live data only, so a test key asking for `180d` or
 }
 ```
 
-## Data Windows: Firestore vs BigQuery
+## Reporting Window [#reporting-window]
 
-- **`7d`/`30d`/`90d`** are served from Firestore in real time — no aggregation delay, but Firestore only retains email documents for 90 days after sending (emails never sent, queued or failed, for 90 days after creation; in live mode, scheduled emails are kept until sent; test-mode emails are deleted 7 days after creation regardless).
-- **`180d`/`1y`** are served from a nightly BigQuery aggregate instead. That aggregation runs once per day (around 02:30 UTC) — very recent data (today, and sometimes yesterday depending on when you check) won't be reflected yet for these two longer windows. Use `90d` or shorter if you need same-day numbers.
+All days are UTC days.
+
+- **`7d`, `30d` and `90d`** cover exactly that many days, ending today. Today is a partial day: its numbers grow until midnight UTC. The summary and the timeseries cover the same days, so their totals match. Each email is counted on the day it was created (for an email sent right away, the day it was sent), together with what happened to it afterwards. The numbers come from the emails themselves, which are kept for 90 days after sending (emails never sent, queued or failed, for 90 days after creation; in live mode, scheduled emails are kept until sent; test-mode emails are deleted 7 days after creation regardless).
+- **`180d` and `1y`** read an aggregate computed once a day (around 02:30 UTC), so they do not include today, and yesterday may be missing if the aggregate has not run yet. Every event is counted on the day it happened. Use `90d` or shorter if you need same-day numbers.
 
 ## Best Practices
 

@@ -44,6 +44,7 @@ errors add a `details` array: see below.
 | `CONFLICT` | 409 | The resource already exists, or its current state does not allow the action (for example, editing a campaign that is no longer a draft, deleting a template that a flow or an unfinished campaign uses, or accepting an invite that has expired; the template cases are in [Templates](/en/docs/templates#delete-a-template), the invite cases are listed in [Team](/en/docs/team#errors)). On `POST /v1/workspaces`: an account that already owns 10 workspaces counting those being deleted (see [Workspaces](/en/docs/workspaces#create-a-workspace)) | Fetch the resource and check its state before retrying. For a workspace creation, write to **support@tratto.email** |
 | `VALIDATION_ERROR` | 422 | The request body or query string parsed but failed schema validation (including an id that cannot be valid, see [Malformed ids](#malformed-ids)), or the `Tratto-Workspace` header is not a valid workspace id | For the body, read `details` for the offending fields. For the header there is no `details`: `message` is `The Tratto-Workspace header is not a workspace id.`; send the id of a workspace the account can access, or leave the header out. See [Authentication](/en/docs/authentication#workspace-header) |
 | `TEMPLATE_NOT_PUBLISHED` | 422 | The template named in the request is still a draft and cannot be used to send | Publish it (`PATCH /v1/templates/:id` with `status: "published"`), then retry the request |
+| `ANALYTICS_RANGE_TOO_LARGE` | 422 | `GET /v1/analytics/summary` or `GET /v1/analytics/timeseries`: the period holds too many emails to compute the numbers on request | Do not retry the same request: ask for a shorter period, or drop `compare=previous`. See below |
 | `BAD_REQUEST` | 400 | The request never reached a handler — the body could not be parsed (malformed JSON) | Fix the body syntax; the payload never got as far as the schema |
 | `UNSUPPORTED_MEDIA_TYPE` | 415 | The `Content-Type` is not one this endpoint parses | Send the type the endpoint expects (`application/json` for most, `text/csv` for contact import, `image/png` or `image/jpeg` for the brand logo) |
 | `INVALID_TOKEN` | 400 | A signed link (unsubscribe, preference page) is not valid | Nothing to retry — request a fresh link |
@@ -185,6 +186,30 @@ A `templateId` that does not exist is a `NOT_FOUND` (404) instead. The template
 test send is exempt, and `POST /v1/emails` is not refused at all: it accepts
 the request and the email fails at delivery. See
 [Templates](/en/docs/templates#publish-before-you-send).
+
+## `ANALYTICS_RANGE_TOO_LARGE` (422)
+
+Returned by `GET /v1/analytics/summary` and `GET /v1/analytics/timeseries` on
+the `7d`, `30d` and `90d` periods, whose numbers are computed when you ask,
+when the period holds too many emails for that. The request is valid, so this
+is a code of its own and not a `VALIDATION_ERROR`: you can tell it apart
+without reading the message. With `compare=previous` the request reads twice
+as many days, so it can hit this limit where the same period without
+`compare` does not.
+
+```json
+{
+  "error": {
+    "code": "ANALYTICS_RANGE_TOO_LARGE",
+    "message": "Too many emails in the '30d' period and the one before it to compute analytics on request.",
+    "docs": "https://docs.tratto.email/en/docs/error-codes",
+    "suggestion": "Drop compare=previous or use a shorter period."
+  }
+}
+```
+
+Retrying the same request does not help. Ask for a shorter period, or drop
+`compare=previous`. See [Analytics](/en/docs/analytics#too-many-emails-in-the-period).
 
 ## `NO_WORKSPACE` (403)
 

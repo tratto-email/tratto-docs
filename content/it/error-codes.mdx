@@ -44,6 +44,7 @@ Gli errori di validazione aggiungono un array `details`: vedi sotto.
 | `CONFLICT` | 409 | La risorsa esiste già, oppure il suo stato attuale non consente l'azione (ad esempio modificare una campagna che non è più in bozza, eliminare un template usato da un flusso o da una campagna non conclusa, o accettare un invito scaduto; i casi dei template sono in [Template](/it/docs/templates#elimina-un-template), i casi degli inviti sono elencati in [Team](/it/docs/team#errori)). Su `POST /v1/workspaces`: un account che possiede già 10 workspace contando quelli in eliminazione (vedi [Workspace](/it/docs/workspaces#creare-un-workspace)) | Recupera la risorsa e verificane lo stato prima di riprovare. Per la creazione di un workspace, scrivi a **support@tratto.email** |
 | `VALIDATION_ERROR` | 422 | Il corpo o la query string sono stati letti ma non rispettano lo schema (anche per un id che non può essere valido, vedi [Id malformati](#id-malformati)), oppure l'header `Tratto-Workspace` non è un id di workspace valido | Per il corpo, leggi `details` per i campi errati. Per l'header non c'è `details`: `message` è `The Tratto-Workspace header is not a workspace id.`; invia l'id di un workspace a cui l'account ha accesso, oppure ometti l'header. Vedi [Autenticazione](/it/docs/authentication#header-del-workspace) |
 | `TEMPLATE_NOT_PUBLISHED` | 422 | Il template indicato nella richiesta è ancora in bozza e non può essere usato per inviare | Pubblicalo (`PATCH /v1/templates/:id` con `status: "published"`), poi ripeti la richiesta |
+| `ANALYTICS_RANGE_TOO_LARGE` | 422 | `GET /v1/analytics/summary` o `GET /v1/analytics/timeseries`: il periodo contiene troppe email per calcolare i numeri al momento della richiesta | Non ripetere la stessa richiesta: chiedi un periodo più breve, oppure togli `compare=previous`. Vedi sotto |
 | `BAD_REQUEST` | 400 | La richiesta non è arrivata a un handler: il corpo non è interpretabile (JSON malformato) | Correggi la sintassi del corpo: il payload non è mai arrivato allo schema |
 | `UNSUPPORTED_MEDIA_TYPE` | 415 | Il `Content-Type` non è fra quelli che l'endpoint sa leggere | Usa il tipo atteso (`application/json` nella maggior parte dei casi, `text/csv` per l'import contatti, `image/png` o `image/jpeg` per il logo del marchio) |
 | `INVALID_TOKEN` | 400 | Un link firmato (disiscrizione, pagina preferenze) non è valido | Non c'è nulla da riprovare: serve un link nuovo |
@@ -187,6 +188,30 @@ Un `templateId` inesistente è invece un `NOT_FOUND` (404). Il test-send del
 template è esente, e `POST /v1/emails` non viene rifiutata affatto: accetta la
 richiesta e l'email fallisce in consegna. Vedi
 [Template](/it/docs/templates#pubblica-prima-di-inviare).
+
+## `ANALYTICS_RANGE_TOO_LARGE` (422)
+
+Lo restituiscono `GET /v1/analytics/summary` e `GET /v1/analytics/timeseries`
+sui periodi `7d`, `30d` e `90d`, i cui numeri vengono calcolati quando li
+chiedi, quando il periodo contiene troppe email per farlo. La richiesta è
+valida, quindi è un codice a sé e non un `VALIDATION_ERROR`: puoi
+riconoscerlo senza leggere il messaggio. Con `compare=previous` la richiesta
+legge il doppio dei giorni, quindi può superare il limite anche quando lo
+stesso periodo senza `compare` non lo supera.
+
+```json
+{
+  "error": {
+    "code": "ANALYTICS_RANGE_TOO_LARGE",
+    "message": "Too many emails in the '30d' period and the one before it to compute analytics on request.",
+    "docs": "https://docs.tratto.email/en/docs/error-codes",
+    "suggestion": "Drop compare=previous or use a shorter period."
+  }
+}
+```
+
+Ripetere la stessa richiesta non serve. Chiedi un periodo più breve, oppure
+togli `compare=previous`. Vedi [Analytics](/it/docs/analytics#too-many-emails-in-the-period).
 
 ## `NO_WORKSPACE` (403)
 
