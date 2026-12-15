@@ -67,7 +67,7 @@ Tutti i tassi sono **percentuali** (`98.5` significa 98.5%, non `0.985`).
 
 Questi sono tassi dell'intero workspace. Per una singola campagna, compresi i risultati per oggetto di un [test A/B](/it/docs/campaigns#ab-test), usa `GET /v1/campaigns/:id/stats`: i suoi tassi di apertura e di click escludono i destinatari che hanno rifiutato il tracciamento.
 
-Su `180d` e `1y` un tasso può superare il 100%: quei periodi contano ogni evento nel giorno in cui è avvenuto (vedi [Finestra dei dati](#reporting-window)), quindi aperture e clic di email inviate prima della finestra vengono contati, mentre i loro invii no.
+Su `180d` e `1y` un tasso può superare il 100%: quei periodi contano ogni evento nel giorno in cui è avvenuto (vedi [Finestra dei dati](#reporting-window)), quindi aperture e clic di email inviate prima della finestra vengono contati, mentre i loro invii no. Su quei periodi `opened` e `clicked` contano inoltre, giorno per giorno, le email con un'apertura o un clic in quel giorno, e poi sommano i giorni: un'email cliccata in due giorni diversi conta due volte.
 
 Ogni lunedì il [report settimanale](/it/docs/workspace-notifications#report-settimanale) ti manda via email questi numeri e questi tassi per la settimana precedente, dal lunedì alla domenica in giorni UTC.
 
@@ -126,8 +126,9 @@ giorni senza email. Su `180d` e `1y` un giorno senza dati non ha punto.
 
 Negli SDK: `client.analytics.get_timeseries()` di Python e `getTimeseries()` di
 PHP restituiscono i punti come li manda l'API, `clicked` e `complained`
-compresi. In Node.js anche `analytics.getTimeseries()` li restituisce, ma il
-tipo `TimeseriesPoint` non dichiara `clicked` e `complained`.
+compresi. In Node.js anche `analytics.getTimeseries()` li restituisce, ma in
+`@tratto/email` fino alla 1.9.0 il tipo `TimeseriesPoint` non dichiara
+`clicked` e `complained`.
 
 ### Confronto con il periodo precedente [#compare-with-the-previous-period]
 
@@ -167,8 +168,9 @@ ognuno.
   funziona può restituire
   [`ANALYTICS_RANGE_TOO_LARGE`](#too-many-emails-in-the-period) con `compare`.
 
-Gli SDK non hanno un parametro per `compare`: per usarlo chiama l'endpoint via
-HTTP.
+`@tratto/email` (Node.js) fino alla 1.9.0, `tratto-email` (Python) fino alla
+2.4.0 e `tratto/email` (PHP) fino alla 1.2.0 non hanno un parametro per
+`compare`: per usarlo chiama l'endpoint via HTTP.
 
 ### Troppe email nel periodo [#too-many-emails-in-the-period]
 

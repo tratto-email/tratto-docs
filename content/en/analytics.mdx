@@ -67,7 +67,7 @@ All rates are **percentages** (`98.5` means 98.5%, not `0.985`).
 
 These are workspace-wide rates. For one campaign, including the per-subject results of an [A/B subject test](/en/docs/campaigns#ab-test), use `GET /v1/campaigns/:id/stats`: its open and click rates leave out recipients who opted out of tracking.
 
-On `180d` and `1y` a rate can go above 100%: those periods count every event on the day it happened (see [Reporting window](#reporting-window)), so opens and clicks of emails sent before the window are counted while their sends are not.
+On `180d` and `1y` a rate can go above 100%: those periods count every event on the day it happened (see [Reporting window](#reporting-window)), so opens and clicks of emails sent before the window are counted while their sends are not. On those periods `opened` and `clicked` also count, for each day, the emails with an open or a click that day, and add the days up: an email clicked on two different days counts twice.
 
 Every Monday, the [weekly report](/en/docs/workspace-notifications#weekly-report) emails these figures and rates for the previous week, Monday to Sunday in UTC days.
 
@@ -127,8 +127,8 @@ point.
 In the SDKs: the Python `client.analytics.get_timeseries()` and the PHP
 `getTimeseries()` return the points as the API sends them, `clicked` and
 `complained` included. In Node.js, `analytics.getTimeseries()` returns them
-too, but the `TimeseriesPoint` type does not declare `clicked` and
-`complained`.
+too, but in `@tratto/email` up to 1.9.0 the `TimeseriesPoint` type does not
+declare `clicked` and `complained`.
 
 ### Compare with the previous period [#compare-with-the-previous-period]
 
@@ -166,8 +166,9 @@ The example shows one point per array; a real `7d` response has seven in each.
   can return [`ANALYTICS_RANGE_TOO_LARGE`](#too-many-emails-in-the-period)
   with `compare`.
 
-The SDKs have no parameter for `compare`: call the endpoint over HTTP to use
-it.
+`@tratto/email` (Node.js) up to 1.9.0, `tratto-email` (Python) up to 2.4.0
+and `tratto/email` (PHP) up to 1.2.0 have no parameter for `compare`: call the
+endpoint over HTTP to use it.
 
 ### Too many emails in the period [#too-many-emails-in-the-period]
 

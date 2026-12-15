@@ -449,8 +449,8 @@ curl "https://api.tratto.email/v1/emails?campaignId=camp_V1StGXR8_Z5jdHi6B-myT" 
   otherwise the request returns `422 VALIDATION_ERROR`.
 - A page can hold fewer emails than `limit`, even none, while `hasMore` is
   `true`. Keep following `nextCursor` until `hasMore` is `false`.
-- Emails are deleted 90 days after they are created, so for an older campaign
-  the list is empty. The campaign's totals stay in
+- Emails are deleted 90 days after sending, so for an older campaign the list
+  is empty. The campaign's totals stay in
   [its stats](/en/docs/campaigns#get-campaign-stats).
 - Campaigns send in live mode only, so with a test key the list is empty.
 
@@ -464,26 +464,26 @@ curl "https://api.tratto.email/v1/emails?to=user@example.com" \
   -H "Authorization: Bearer tratto_live_..."
 ```
 
-- Pass a full email address. The match is exact and ignores case:
-  `User@Example.com` finds `user@example.com`, while `user@example` or
-  `example.com` find nothing. A value that is not an email address returns
+- `to` takes one complete email address. The match is exact and ignores
+  case: `User@Example.com` finds `user@example.com`. A partial address such as
+  `user@example`, or a domain such as `example.com`, is rejected with
   `422 VALIDATION_ERROR`.
 - Combined with `campaignId`, it tells you whether that campaign reached that
   address.
-- The filter relies on a lookup field that Tratto adds to every email it
-  stores. Emails stored before the filter existed receive that field from a
-  one-time update, and an email that has not received it is not found by `to`.
-- Like every email, the ones older than 90 days are no longer there to find.
+- Emails stored before this filter existed may not be returned by `to`.
+- Like every email, the ones deleted 90 days after sending are no longer there
+  to find.
 
 ### In the SDKs
 
-- **Node.js** (`@tratto/email`): `emails.list()` does not send `campaignId` or
-  `to`, and the `EmailSummary` type does not declare the engagement fields.
-  Call the endpoint with `fetch` to use them.
-- **Python** (`tratto-email`): `client.emails.list()` has no argument for
-  `campaignId` or `to`; call the endpoint over HTTP to use them. The response
-  is the API's JSON as a dictionary, so the engagement fields are there.
-- **PHP** (`tratto/email`): `$tratto->emails->list()` sends every key of the
+- **Node.js**: in `@tratto/email` up to 1.9.0, `emails.list()` does not send
+  `campaignId` or `to`, and the `EmailSummary` type does not declare the
+  engagement fields. Call the endpoint with `fetch` to use them.
+- **Python**: in `tratto-email` up to 2.4.0, `client.emails.list()` has no
+  argument for `campaignId` or `to`; call the endpoint over HTTP to use them.
+  The response is the API's JSON as a dictionary, so the engagement fields are
+  there.
+- **PHP**: in `tratto/email` up to 1.2.0, `$tratto->emails->list()` sends every key of the
   array you pass as a query parameter, so
   `$tratto->emails->list(['campaignId' => 'camp_...', 'to' => 'user@example.com'])`
   works.

@@ -451,8 +451,8 @@ curl "https://api.tratto.email/v1/emails?campaignId=camp_V1StGXR8_Z5jdHi6B-myT" 
 - Una pagina può contenere meno email di `limit`, anche nessuna, mentre
   `hasMore` è `true`. Continua a seguire `nextCursor` finché `hasMore` non è
   `false`.
-- Le email vengono cancellate 90 giorni dopo la creazione, quindi per una
-  campagna più vecchia la lista è vuota. I totali della campagna restano nelle
+- Le email vengono cancellate 90 giorni dopo l'invio, quindi per una campagna
+  più vecchia la lista è vuota. I totali della campagna restano nelle
   [sue statistiche](/it/docs/campaigns#ottieni-statistiche-campagna).
 - Le campagne inviano solo in modalità live, quindi con una chiave di test la
   lista è vuota.
@@ -467,27 +467,27 @@ curl "https://api.tratto.email/v1/emails?to=user@example.com" \
   -H "Authorization: Bearer tratto_live_..."
 ```
 
-- Passa un indirizzo email completo. Il confronto è esatto e ignora maiuscole
-  e minuscole: `User@Example.com` trova `user@example.com`, mentre
-  `user@example` o `example.com` non trovano niente. Un valore che non è un
-  indirizzo email restituisce `422 VALIDATION_ERROR`.
+- `to` accetta un solo indirizzo email completo. Il confronto è esatto e
+  ignora maiuscole e minuscole: `User@Example.com` trova `user@example.com`.
+  Un indirizzo parziale come `user@example`, o un dominio come `example.com`,
+  viene rifiutato con `422 VALIDATION_ERROR`.
 - Insieme a `campaignId` ti dice se quella campagna ha raggiunto
   quell'indirizzo.
-- Il filtro si basa su un campo di ricerca che Tratto aggiunge a ogni email che
-  salva. Le email salvate prima che il filtro esistesse ricevono quel campo da
-  un aggiornamento eseguito una sola volta, e un'email che non l'ha ancora
-  ricevuto non viene trovata da `to`.
-- Come tutte le email, quelle più vecchie di 90 giorni non ci sono più.
+- Le email salvate prima che esistesse questo filtro potrebbero non essere
+  restituite da `to`.
+- Come tutte le email, quelle cancellate 90 giorni dopo l'invio non ci sono
+  più.
 
 ### Negli SDK
 
-- **Node.js** (`@tratto/email`): `emails.list()` non invia `campaignId` né
-  `to`, e il tipo `EmailSummary` non dichiara i campi di engagement. Per
-  usarli chiama l'endpoint con `fetch`.
-- **Python** (`tratto-email`): `client.emails.list()` non ha argomenti per
-  `campaignId` o `to`; per usarli chiama l'endpoint via HTTP. La risposta è il
-  JSON dell'API come dizionario, quindi i campi di engagement ci sono.
-- **PHP** (`tratto/email`): `$tratto->emails->list()` invia come parametro di
+- **Node.js**: in `@tratto/email` fino alla 1.9.0, `emails.list()` non invia
+  `campaignId` né `to`, e il tipo `EmailSummary` non dichiara i campi di
+  engagement. Per usarli chiama l'endpoint con `fetch`.
+- **Python**: in `tratto-email` fino alla 2.4.0, `client.emails.list()` non ha
+  argomenti per `campaignId` o `to`; per usarli chiama l'endpoint via HTTP. La
+  risposta è il JSON dell'API come dizionario, quindi i campi di engagement ci
+  sono.
+- **PHP**: in `tratto/email` fino alla 1.2.0, `$tratto->emails->list()` invia come parametro di
   query ogni chiave dell'array che passi, quindi
   `$tratto->emails->list(['campaignId' => 'camp_...', 'to' => 'user@example.com'])`
   funziona.
