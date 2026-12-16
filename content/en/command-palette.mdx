@@ -1,0 +1,48 @@
+---
+title: Command palette
+description: Open the dashboard command palette with Cmd+K or Ctrl+K to jump to the email log, open an email by id, switch workspace and find contacts and campaigns.
+---
+
+The **command palette** in the [Tratto dashboard](https://app.tratto.email)
+lets you go where you need without the sidebar: type a few letters, pick a
+result, press Enter.
+
+## Open it
+
+- Press **Cmd+K** on macOS, or **Ctrl+K** on Windows and Linux. The shortcut
+  works even while you are typing in a field.
+- Or click **Search or go to** in the top bar. On a phone the button is a
+  search icon, and the palette fills the screen.
+
+The palette does not open while another dialog is open: close that one first.
+
+## What you can do
+
+| Group | What it does |
+|---|---|
+| **Go to** | Opens the **Email log**, or the log already filtered by status: **Delivered emails**, **Bounced emails**, **Failed emails**. |
+| **Email** | Paste the id of an email (`email_` followed by 21 characters) and choose **Open email** to go straight to it. |
+| **Switch workspace** | Lists your other workspaces. Pick one to move to it. |
+| **Contacts** | Finds contacts whose email address starts with what you typed. |
+| **Campaigns** | Finds campaigns whose name starts with what you typed. |
+
+What you type also narrows the **Go to** commands and the workspace list.
+For the meaning of each status, see [Email status](/en/docs/email-status).
+
+## Keyboard
+
+- **Up** and **Down arrows** move through the results.
+- **Enter** opens the selected result.
+- **Escape** closes the palette.
+
+## Limits
+
+- Contacts and campaigns are searched from **2 characters** on, and each of
+  the two groups shows at most **5 results**. If yours is not there, type
+  more of the address or the name.
+- The search matches the **beginning** of the email address or of the
+  campaign name, not a word in the middle.
+- Results always come from the **current workspace**. To search another one,
+  switch to it first.
+- Owners and members see the same results. See [Team](/en/docs/team) for
+  what each role can do.
