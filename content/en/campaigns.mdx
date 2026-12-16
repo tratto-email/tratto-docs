@@ -581,6 +581,15 @@ Field notes:
   [A/B subject test](#ab-test)
 - There is **no `complained`** field, and no `totalSent`
 
+### Results per recipient [#recipients]
+
+The stats are totals. To see who received the campaign, who opened it and who
+clicked, list its emails with `GET /v1/emails?campaignId=camp_...`: one email
+per recipient, with `deliveredAt`, `openedAt`, `clickedAt`, `bouncedAt` and
+`complainedAt`, and without the test sends. Emails are deleted 90 days after
+sending, so after that the list is empty while the stats above remain.
+See [Emails of one campaign](/en/docs/email-status#emails-of-one-campaign).
+
 ## List Campaigns
 
 Get all campaigns.
