@@ -1,0 +1,81 @@
+---
+title: Email log
+description: Read the email log in the dashboard with the list and the open email side by side, move between emails with J and K, and understand bounces and complaints in plain language.
+---
+
+The **Email log** in the [Tratto dashboard](https://app.tratto.email) lists
+the emails your workspace sent. Open **Emails** in the sidebar, or press
+**Cmd+K** or **Ctrl+K** and choose **Email log** (see
+[Command palette](/en/docs/command-palette)).
+
+## List and email side by side
+
+Select an email and it opens next to the list, so you can read one email and
+keep your place in the list.
+
+- The list has four columns: **Date**, **To**, **Subject** and **Status**. An
+  email sent to several people shows the first address and how many more.
+- The two filters at the top narrow the list by status (**All statuses**,
+  **Delivered**, **Bounced** and so on) and by period (**Last 24 hours**,
+  **Last 7 days**, **Last 30 days**, **Last 90 days**). **Reset filters**
+  clears them.
+- With no filter applied, new emails show up in the list on their own.
+- **Load more** at the bottom of the list brings in older emails.
+- On a narrow screen the open email takes the place of the list. Use **Back to
+  list** to return.
+
+The open email shows its headers, attachments, a timeline of events and a
+preview. For the meaning of each status, see
+[Email status](/en/docs/email-status).
+
+## Move with the keyboard
+
+| Key | What it does |
+|---|---|
+| **J** | Opens the next email in the list. |
+| **K** | Opens the previous email in the list. |
+
+If no email is open yet, the first press opens the first one. The keys stop at
+the first and last email you have loaded: press **Load more** to go further.
+Each step replaces the page in your browser history, so the browser Back
+button does not walk through every email you passed.
+
+The keys do not act:
+
+- while you are typing in a field, or with a menu or a dialog open;
+- together with **Ctrl**, **Cmd**, **Alt** or **Shift**;
+- if you turned off **Keyboard shortcuts** in **Settings → Preferences**. That
+  switch also turns off the number keys that change workspace.
+
+## Bounces and complaints in plain language
+
+In the timeline, a **Bounced** event shows the bounce type and subtype, the
+**DSN status** and the **Server reply** when the receiving server sent them.
+Under them, the dashboard adds a short explanation of what happened and what to
+do. A **Complained** event gets one too.
+
+| Bounce | What the dashboard tells you |
+|---|---|
+| Permanent, general | Hard bounce. The receiving server rejected the address for good. Check it, and remove it from your list if it is right. |
+| Permanent, no email | Hard bounce, but the server did not say which address failed. Check the recipient and remove it if it is wrong. |
+| Permanent, suppressed | Not sent. The address is on the suppression list because it hard bounced recently. Remove it from your list. |
+| Permanent, on account suppression list | Not sent. The address is on the account suppression list, so no delivery was attempted. Remove it from your list. |
+| Permanent, on tenant suppression list | Not sent. The address is on a suppression list in the sending infrastructure, so no delivery was attempted. Remove it from your list. |
+| Permanent, unsubscribed recipient | Not sent. The recipient unsubscribed, so no delivery was attempted. Do not send them this kind of email again. |
+| Permanent, email validation suppressed | Not sent. The address failed email validation, so no delivery was attempted. Check it before you send again. |
+| Transient, general | Soft bounce. The server refused the email for now, sometimes because of an auto-reply. Sending again later may work. |
+| Transient, mailbox full | Soft bounce. The recipient's mailbox is full. Sending again later may work. |
+| Transient, message too large | Soft bounce. The email is too large for the receiving server. Make it smaller, for example by removing attachments, and send again. |
+| Transient, content rejected | Soft bounce. The server rejected the content. Change it and send again. |
+| Transient, attachment rejected | Soft bounce. The server rejected an attachment, by type or by size. Remove or change it and send again. |
+| Undetermined | The server sent a bounce without saying why. Check the server reply and the address before you send again. |
+
+For a complaint, the dashboard says the recipient marked the email as spam, and
+that you should stop sending to that address: more complaints hurt delivery for
+everyone on your domain.
+
+If a bounce has a type the dashboard does not know, it shows the type and
+points you to the server reply for the details.
+
+The explanations are written in the language of your dashboard. They read the
+bounce data of the event, so they appear for emails that have such an event.
