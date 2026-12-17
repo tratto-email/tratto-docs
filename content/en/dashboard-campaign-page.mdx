@@ -1,0 +1,158 @@
+---
+title: The Campaign Page
+description: What the campaign page of the dashboard shows for each status, the preview as sent, the send and schedule dialog, the results view and the recipient list with its exact-address search.
+---
+
+Open a campaign from **Campaigns** in the [Tratto dashboard](https://app.tratto.email)
+and the page you get depends on its status. A campaign that can still change
+opens an editor with a preview beside it. A campaign that has gone out opens a
+results view. For the same data through the API, see
+[Campaigns](/en/docs/campaigns).
+
+| Status | View |
+|---|---|
+| Draft, scheduled, paused | Editor with the preview beside it |
+| Sending, completed | Results view |
+
+Members and owners of a workspace do the same things on this page. See
+[Team](/en/docs/team) for what each role can do elsewhere.
+
+## Draft, scheduled and paused
+
+The header shows the status and the name. On a draft you can rename the
+campaign by selecting its name. Next to the name, a scheduled campaign shows
+**Scheduled for** and the time, in your workspace timezone.
+
+What the header offers depends on the status:
+
+- **Draft:** **Send…**, which opens the send dialog.
+- **Paused:** **Resume sending**, which opens the same dialog.
+- **Scheduled:** **Cancel schedule**, which returns the campaign to draft, and
+  **Pause**. **Cancel schedule** is not offered while the campaign is
+  checking bounces after a first part of the list was sent. In that case use
+  **Pause**. See [The probe wave](/en/docs/campaigns#probe-wave).
+
+The **Content** tile has the editor. You can edit and save the content
+(**Save content**) only on a draft. On a scheduled or paused campaign the
+editor is replaced by a note that the content can't be edited. The same
+goes for the **Settings** tile: **Edit** appears only on a draft. The tile
+lists From, Reply-To, the subject (**Subject A** and **Subject B** when you
+run an A/B test) and the audience with its recipient count.
+
+### Preview as sent
+
+Beside the editor, the **Preview as sent** tile shows the email as a
+recipient will get it:
+
+- **From** and **Reply-To** are the ones saved in the campaign settings. With
+  no Reply-To it reads **none**.
+- The subject is shown too, as **Subject A** and **Subject B** when there is
+  an A/B test.
+- Merge tags show sample values, not real contacts.
+- The footer is added, the same one your recipients get.
+
+Nothing in the preview is saved. It follows what you type in the editor and in
+the subject fields, without saving: it refreshes about 600 milliseconds after
+you stop typing, and **Updating…** shows while it works. To keep your changes,
+use **Save content** or save the settings.
+
+The preview is limited to 60 requests a minute. If you hit the limit, the
+preview keeps showing the last good one and says **Too many previews this
+minute. Showing the last good one; it refreshes on your next edit.** If a
+draft can't be rendered as it is, or the preview can't refresh, the same
+happens with its own message. If there is no good preview yet, the message
+says it loads on your next edit.
+
+**Open at full size** shows the email at its real width of 600 pixels in a
+dialog, read-only. Select **Close** to leave it. In the tile, a frame narrower
+than the email shows the whole email scaled down instead of cutting it.
+
+The preview draws your email as it is: nothing is added to restyle it. That
+also means it behaves like an email client that does not shrink images, so an
+image wider than the frame overflows it.
+
+Links inside a preview do nothing when you click them. To check real links,
+send yourself a test.
+
+### Send a test
+
+On a draft or a paused campaign, **Send a test to** takes an address and
+**Send test** delivers the email there. A test send needs live mode, and
+workspaces have a daily limit of test sends: see
+[Test send](/en/docs/campaigns#test-send).
+
+### Send or schedule
+
+**Send…** opens a confirmation dialog. It lists the recipients, the subject
+and **When**, and warns that **This cannot be undone.** Under **When to send**
+you choose **Send now** or **Schedule**.
+
+With **Schedule**, pick a **Date and time**. The time is in the workspace
+timezone, not your computer's. In the dashboard, a scheduled send must be at
+least 5 minutes in the future. A time that is already past, or closer than 5
+minutes, is refused with a message, and the confirm button stays off. The
+date and time the dialog fills in is a few minutes later than that
+minimum.
+
+Quota is not checked when you schedule. If there are not enough emails left in
+your quota when the send runs, the campaign pauses partway through.
+
+Select **Confirm send** (or **Schedule send**) to go ahead. The send dialog
+for a paused campaign reads **Resume sending** and its button **Confirm
+resume**.
+
+## Sending and completed
+
+The results view has no editor. The header shows the status, when it was sent
+and, while the campaign is sending, **Pause**.
+
+While it is sending, a note says that the numbers are the ones so far, and
+that you reload the page to update them. The page does not refresh by itself.
+
+### Rates and counts
+
+Four tiles show **Delivery rate**, **Open rate**, **Click rate** and **Bounce
+rate**. They read as follows:
+
+- Before anything is sent, a tile shows **Not enough data yet** instead of a
+  0% that would look real.
+- If every recipient opted out of tracking, **Open rate** and **Click rate**
+  say **Tracking off for every recipient**, because opens and clicks are
+  unknown, not zero.
+
+The **Counts** tile lists **Total recipients**, **Emails sent**, **Skipped**
+and **Untracked**. When some recipients are untracked, a line says that open
+and click rates exclude them. With an A/B test, an **A/B test result** tile
+shows the figures of each subject. A table of links with their clicks and unique clicks follows.
+
+### The sent email
+
+At the bottom, the **Sent email** tile shows the email. It is rendered again
+when you open the page: the merge tags show sample values, and the brand and
+the footer are your current ones, which may differ from the day of the send.
+The tile loads when you scroll near it. Links in it do nothing when clicked,
+as in the preview.
+
+### Recipients
+
+The **Recipients** tile is collapsed. The first time you open it, the list
+loads: 50 recipients, then **Load more** for the next ones. Each row shows
+the recipient, **Status**, and when the email was **Delivered**, **Opened**,
+**Clicked** and **Bounced**. A recipient who was not tracked shows **Not
+tracked** under **Opened** and **Clicked**, not **No**. Select a row's
+address to open that email. See [Email log](/en/docs/email-log).
+
+Some limits to know:
+
+- The list is available in live mode only. In the test view the tile says so.
+- Emails are kept for 90 days after the send. After that the tile says the
+  list is no longer available for this campaign.
+- While the campaign is sending, the list is partial and fills as emails go
+  out. **Refresh** reloads it. Nothing updates on its own.
+- The numbers are the ones at the moment the page loaded.
+
+To find one recipient, type the full address in **Find a recipient by full
+address** and select **Find**. The match is exact and on the complete address:
+partial searches are not supported, and a partial address is refused with
+a message asking for a complete one.
+**Clear** brings the list back.

@@ -14,6 +14,7 @@
     "command-palette",
     "dashboard-sidebar",
     "dashboard-overview-analytics",
+    "dashboard-campaign-page",
     "---Sending Email---",
     "send-email",
     "send-batch",
