@@ -13,6 +13,7 @@
     "workspace-notifications",
     "command-palette",
     "dashboard-sidebar",
+    "dashboard-overview-analytics",
     "---Sending Email---",
     "send-email",
     "send-batch",

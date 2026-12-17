@@ -1,0 +1,171 @@
+---
+title: Overview and Analytics
+description: What the dashboard Overview and Analytics pages show, how to read the chart with the mouse, the keyboard or as a table, compare with the previous period, and why a rate can read above 100% on long periods.
+---
+
+The [Tratto dashboard](https://app.tratto.email) has two pages for the state of
+your sending. **Overview** is the page you land on: a mosaic of tiles with what
+needs your attention today. **Analytics** is for reading one metric over time.
+For the same figures through the API, see [Analytics](/en/docs/analytics).
+
+## Overview
+
+At the top, the page says how many emails were sent today. "Today" follows
+your workspace timezone, which the page names, and only emails that have
+actually left count. Two buttons, **7 days** and **30 days**, set the window
+for **Sent**, **Delivered** and the chart. The default is 30 days. These three
+read the daily aggregate, in UTC days, up to the last day it has computed
+(normally yesterday). They do not include today.
+
+| Tile | What it shows | Where it leads |
+|---|---|---|
+| **Needs attention** | A count for each problem that is not zero: emails failed in the last 24 hours, emails still queued, sending or scheduled more than 15 minutes after they were created, webhooks failing or disabled, campaigns paused because the quota ran out. The tile is not there when everything is zero. | Each line opens the related page: **Emails** (filtered by failed for the first one), **Webhooks** or **Campaigns** (filtered by paused). |
+| **Next steps** | Up to three things your workspace has not done yet, such as verifying a domain, sending a first email, importing contacts or creating an API key. The tile is not there when nothing is left. | Each step opens the page where you do it. |
+| **Sent** | Emails sent by this workspace in the window, and the change against the previous window of the same length, for example `+12% vs the previous 30 days`. With no sends in the previous window it says so instead of showing a percentage. With no sends at all it offers **Send an email**. | **Send an email** opens **Emails**. |
+| **Delivered** | Delivered emails over sent emails in the window, as a percentage. It never shows above 100%. Under it, the hard bounce and complaint rates of the last 7 days, and a label for each: **Within range**, **Worth watching**, **Above threshold** or **Sample too small for a rate** (under 50 sends in those 7 days). | None. |
+| **Plan quota** | The emails your account has sent or scheduled for this UTC calendar month, against the plan limit, with a bar. Each recipient (to, cc or bcc) counts as one email, and test sends do not count. After the first three days of the month it adds a forecast: the share of the limit you reach by the end of the month at this pace, or the day of the month you reach the limit. On a plan with no monthly cap it shows the count and says so. | None. |
+| **Opens** | A chart of delivered emails and unique opens per day, over the same window. Under it, the date it runs through. | **Analytics** in the tile title opens the Analytics page. |
+| **Domains** | How many domains are verified out of the total, and one status for each of your three most recently added domains. | **All** opens **Domains**. |
+| **Campaigns** | The latest campaigns in a table with **Name**, **Status**, **Recipients** and **Opens** (opened over delivered, or "no data" when nothing was delivered). Under it, how many campaigns are sending, how many are scheduled and how many flows are active. | The name opens the campaign. **All** opens **Campaigns**. |
+
+Two scopes live on this page, and they are not mixed. **Sent**, **Delivered**
+and the chart are about this workspace. **Plan quota** is about your account:
+it counts the whole month, and it is shared by all the workspaces you own.
+That is why it is never compared with **Sent**. If you are the owner and the
+counter cannot be read, the tile says **Quota not available right now.**
+
+### Domain status
+
+The **Domains** tile shows one status for each domain:
+
+- **Verified**.
+- **DNS pending for 3 days** (or **DNS pending since today**): the number of
+  days since you added the domain.
+- **Verification failed**.
+
+The tile does not show SPF, DKIM and DMARC one by one. For that, open
+the **Domains** page: see [Domains](/en/docs/domains).
+
+### Test view
+
+When the Live/Test toggle is on Test, the **7 days** and **30 days** buttons
+are hidden. **Sent**, **Delivered** and **Opens** read `Live data only.
+Switch to Live to see it.` The other tiles keep working. For what Test mode
+is, see [Test mode](/en/docs/test-mode).
+
+### Members and owners
+
+If you joined the workspace as a member, some parts of the page change:
+
+- **Plan quota** shows only **Quota available** or **Quota used up**, not the
+  count and the percentage.
+- **Needs attention** leaves out the failing webhooks.
+- **Next steps** leaves out what only the owner can do: verifying a domain,
+  setting the default sender and creating an API key.
+- **Domains** with no domain says **No domain yet.** instead of offering to
+  verify one.
+
+See [Team](/en/docs/team) for what each role can do.
+
+## Analytics
+
+Open **Analytics** in the sidebar.
+
+### Period
+
+The buttons at the top set the period: **7d**, **30d**, **90d**, **180d** and
+**1y**. The default is **30d**. The period changes both the tiles and the chart.
+
+**7d**, **30d** and **90d** are computed from your emails when you ask, and the
+numbers can be up to an hour old. The current day is the last one, and it is
+not over yet. **180d** and **1y** read an aggregate that is calculated once a
+day. They end yesterday, or the day before until the nightly run has finished,
+and the page says that today's numbers may not be reflected yet.
+
+### Tiles
+
+The tiles show the totals of the period: **Emails sent**, **Delivery rate**,
+**Open rate**, **Click rate**, **Bounce rate**, **Avg. delivery time** and
+**Complaints**. **Avg. delivery time** says **Not enough data yet** when no
+email in the period was delivered, and always on **180d** and **1y**, which do
+not record delivery time. A rate reads 0% when there were no sends. For how
+each figure is defined, see
+[Analytics](/en/docs/analytics#rates).
+
+Every tile except **Avg. delivery time** is a button. Select one and the chart
+below shows that metric. **Emails sent** is selected when the page opens.
+
+### The chart
+
+The chart shows one metric per day. Counts (**Emails sent**, **Complaints**)
+are bars. Rates are a line. Each metric has its own vertical scale, so a spike
+in sends does not flatten a rate.
+
+- On **Emails sent**, two buttons under the title, **Sent** and **Delivered**,
+  show or hide each series. One of them always stays visible.
+- A rate is calculated from the counts of that day. On a day with no sends the
+  line breaks and the day reads **No sends**: it is not drawn as 0%.
+- Days are in UTC. The current day is marked **today (UTC), still coming in**,
+  because its numbers are still arriving. Do not read it as a drop.
+- If the period has too many emails to chart, the page asks you to choose a
+  shorter period.
+
+#### Read the numbers
+
+With a mouse, move over the chart: a line marks the day and a box next to it
+shows the numbers. For a rate, the box also shows the counts behind it, such as
+`12 delivered of 14 sent`.
+
+When the chart is narrower than 640 pixels (a phone, or a narrow window with
+the sidebar open), the numbers appear in a row above the chart instead of a
+box over it. Tap a day to read it.
+
+From the keyboard, press **Tab** to reach the chart. It is one stop.
+
+| Key | What it does |
+|---|---|
+| **Left arrow** | Moves to the previous day. |
+| **Right arrow** | Moves to the next day. |
+| **Home** | Jumps to the first day. |
+| **End** | Jumps to the last day. |
+
+The keys move by day, or by week on **180d** and **1y**. Each move is
+announced to screen readers.
+
+For the whole period at once, select **Show as table**. The table has one row
+for each day (for each week on **180d** and **1y**), with the counts (**Sent**, **Delivered**, **Opened**, **Clicked**,
+**Bounced**, **Complaints**) and the four rates. The current day is marked in
+the table too.
+
+#### Compare with the previous period
+
+Select **Compare with previous period** to draw the period just before this
+one on the same chart, day by day, with its dates under the legend. In the
+table, the previous period adds its own columns.
+
+The comparison is off when you open the page, and it is not remembered. It is
+available only on **7d** and **30d**, in the Live view. On the other periods
+and in the Test view the button stays, with a note saying so, and does
+nothing. If the comparison needs too many emails, the chart shows the current
+period only and offers **Turn off comparison**.
+
+#### 180 days and 1 year
+
+On these periods the chart shows weekly totals, not daily ones, because a year
+of daily bars does not fit a screen. A week starts on the first day of the
+period, so the weeks are not calendar weeks. The last week can be partial: it
+says, for example, `partial week, 3 of 7 days`, so it does not read as a drop.
+
+On these periods a rate can read above 100%, in the tiles as well as in the
+chart. Events are counted on the day they happen, not on the day the email was
+sent, so a week can contain events of emails sent in the week before. Opens and
+clicks are also added up day by day, so an email opened or clicked on two
+different days counts twice. The chart does not cut the line at 100%. It says: `Weekly rates compare each week's events with that week's sends, so they
+can exceed 100%.`
+
+### Test view
+
+In the Test view the periods **180d** and **1y** are off, because the daily
+aggregate they read holds Live data only. Hover over a disabled button to read
+why. If you had picked one of them before switching to Test, the page shows the
+last 90 days and says so. Your choice comes back when you return to Live.
