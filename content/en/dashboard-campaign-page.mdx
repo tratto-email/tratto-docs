@@ -60,19 +60,14 @@ The preview is limited to 60 requests a minute. If you hit the limit, the
 preview keeps showing the last good one and says **Too many previews this
 minute. Showing the last good one; it refreshes on your next edit.** If a
 draft can't be rendered as it is, or the preview can't refresh, the same
-happens with its own message. If there is no good preview yet, the message
-says it loads on your next edit.
+happens with its own message. If there is no good preview yet, the rate-limit message says it loads on your next edit. The other two read **This draft can't be previewed as it is.** and **The preview couldn't load.**
 
 **Open at full size** shows the email at its real width of 600 pixels in a
-dialog, read-only. Select **Close** to leave it. In the tile, a frame narrower
-than the email shows the whole email scaled down instead of cutting it.
+dialog, read-only. Select **Close** to leave it. In the tile, a frame narrower than about 650 pixels shows the whole email scaled down instead of cutting it.
 
-The preview draws your email as it is: nothing is added to restyle it. That
-also means it behaves like an email client that does not shrink images, so an
-image wider than the frame overflows it.
+The preview does not restyle your email. The frame only adds a white background, 16 px of page padding and a default sans-serif font for emails that set none. An email that sets its own body style overrides them. An image wider than the frame is not shrunk to fit.
 
-Links inside a preview do nothing when you click them. To check real links,
-send yourself a test.
+Links inside a preview do nothing when you click them, and that includes links to a section of the same email. To check real links, use a test send.
 
 ### Send a test
 
@@ -91,15 +86,15 @@ With **Schedule**, pick a **Date and time**. The time is in the workspace
 timezone, not your computer's. In the dashboard, a scheduled send must be at
 least 5 minutes in the future. A time that is already past, or closer than 5
 minutes, is refused with a message, and the confirm button stays off. The
-date and time the dialog fills in is a few minutes later than that
-minimum.
+date and time the dialog fills in is 6 to 7 minutes from now.
 
 Quota is not checked when you schedule. If there are not enough emails left in
 your quota when the send runs, the campaign pauses partway through.
 
+Sending and scheduling, like the test send, work only in live mode.
+
 Select **Confirm send** (or **Schedule send**) to go ahead. The send dialog
-for a paused campaign reads **Resume sending** and its button **Confirm
-resume**.
+for a paused campaign reads **Resume sending** and its button **Confirm resume**. It skips the recipient count and says that sending resumes where it stopped, and that contacts already reached won't get a second copy.
 
 ## Sending and completed
 
@@ -123,13 +118,11 @@ rate**. They read as follows:
 The **Counts** tile lists **Total recipients**, **Emails sent**, **Skipped**
 and **Untracked**. When some recipients are untracked, a line says that open
 and click rates exclude them. With an A/B test, an **A/B test result** tile
-shows the figures of each subject. A table of links with their clicks and unique clicks follows.
+shows the figures of each subject. 
 
 ### The sent email
 
-At the bottom, the **Sent email** tile shows the email. It is rendered again
-when you open the page: the merge tags show sample values, and the brand and
-the footer are your current ones, which may differ from the day of the send.
+At the bottom, the **Preview as sent** tile shows the email as saved in the campaign, with **From**, **Reply-To** and the subject above it and the same **Open at full size** button. It is built again when you open the page: merge tags show sample values, and the footer follows your current plan and brand, so it may differ from what recipients got on the day of the send.
 The tile loads when you scroll near it. Links in it do nothing when clicked,
 as in the preview.
 
@@ -153,6 +146,10 @@ Some limits to know:
 
 To find one recipient, type the full address in **Find a recipient by full
 address** and select **Find**. The match is exact and on the complete address:
-partial searches are not supported, and a partial address is refused with
-a message asking for a complete one.
-**Clear** brings the list back.
+Partial searches are not supported. Something that is not shaped like an address is refused with a message asking for a complete one. A complete address that matches nothing says no email of this campaign went to it. A long search can stop early and offer **Keep searching**. **Clear** brings the list back.
+
+### Most clicked links
+
+Below the recipient list, the **Most clicked links** tile shows each link with
+its **Clicks** and the number of **Recipients** who clicked it. The clicks
+include those from this campaign's test sends.

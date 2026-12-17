@@ -21,7 +21,7 @@ può fare ciascun ruolo nel resto della dashboard, vedi [Team](/it/docs/team).
 
 L'intestazione mostra lo stato e il nome. In una bozza puoi rinominare la
 campagna selezionando il nome. Accanto al nome, una campagna programmata mostra
-**Programmata per** e l'orario, nel fuso orario del tuo workspace.
+**Programmata per il** e l'orario, nel fuso orario del tuo workspace.
 
 Cosa offre l'intestazione dipende dallo stato:
 
@@ -62,22 +62,14 @@ L'anteprima è limitata a 60 richieste al minuto. Se arrivi al limite, resta
 visibile l'ultima anteprima riuscita e la pagina scrive **Troppe anteprime in
 questo minuto. Vedi l'ultima riuscita: si aggiorna alla tua prossima
 modifica.** Se una bozza non si può mostrare così com'è, o l'anteprima non
-riesce ad aggiornarsi, succede lo stesso, con il suo messaggio. Se non c'è
-ancora un'anteprima riuscita, il messaggio dice che si carica alla tua
-prossima modifica.
+riesce ad aggiornarsi, succede lo stesso, con il suo messaggio. Se non c'è ancora un'anteprima riuscita, il messaggio del limite dice che si carica alla tua prossima modifica. Gli altri due dicono **Questa bozza non si può mostrare così com'è.** e **Non sono riuscito a caricare l'anteprima.**
 
 **Apri a dimensione reale** mostra l'email alla sua larghezza vera di 600
-pixel in una finestra, in sola lettura. **Chiudi** la chiude. Nel riquadro, se
-lo spazio è più stretto dell'email, la vedi intera rimpicciolita invece che
-tagliata.
+pixel in una finestra, in sola lettura. **Chiudi** la chiude. Nel riquadro, se lo spazio è più stretto di circa 650 pixel, vedi l'email intera rimpicciolita invece che tagliata.
 
-L'anteprima disegna la tua email così com'è: non aggiunge niente che la
-ristilizzi. Vuol dire anche che si comporta come un client di posta che non
-rimpicciolisce le immagini, quindi un'immagine più larga del riquadro lo
-sborda.
+L'anteprima non cambia lo stile della tua email. Il riquadro aggiunge solo uno sfondo bianco, 16 px di margine interno alla pagina e un font sans-serif di default per le email che non ne impostano uno. Se l'email imposta lo stile del proprio body, vince il suo. Un'immagine più larga del riquadro non viene rimpicciolita per starci.
 
-I link dentro un'anteprima non fanno niente quando ci clicchi. Per controllare
-i link veri, mandati un test.
+I link dentro un'anteprima non fanno niente quando ci clicchi, compresi quelli che puntano a una sezione della stessa email. Per controllare i link veri, usa un invio di test.
 
 ### Invia un test
 
@@ -96,15 +88,15 @@ Con **Programma** scegli **Data e ora**. L'orario è nel fuso orario del
 workspace, non in quello del tuo computer. Nella dashboard un invio programmato
 deve essere almeno 5 minuti nel futuro. Un orario già passato, o più vicino di
 5 minuti, viene rifiutato con un messaggio e il pulsante di conferma resta
-spento. Data e ora che la finestra compila da sola sono qualche minuto dopo quel
-minimo.
+spento. Data e ora che la finestra compila da sola sono tra 6 e 7 minuti da adesso.
 
 La quota non viene verificata alla programmazione. Se al momento dell'invio le
 email rimaste nella quota non bastano, la campagna si mette in pausa a metà.
 
+Invio e programmazione, come l'invio di test, funzionano solo in modalità live.
+
 Seleziona **Conferma invio** (oppure **Programma invio**) per andare avanti.
-La finestra di una campagna in pausa si intitola **Riprendi l'invio** e il suo
-pulsante **Conferma ripresa**.
+La finestra di una campagna in pausa si intitola **Riprendi l'invio** e il suo pulsante **Conferma ripresa**. Salta il numero dei destinatari e dice che l'invio riprende da dove si era fermato e che i contatti già raggiunti non riceveranno una seconda copia.
 
 ## In invio e completata
 
@@ -128,15 +120,11 @@ Quattro riquadri mostrano **Tasso di consegna**, **Tasso di apertura**,
 Il riquadro **Conteggi** elenca **Destinatari totali**, **Email inviate**,
 **Saltate** e **Non tracciate**. Quando ci sono destinatari non tracciati, una
 riga spiega che i tassi di apertura e di clic li escludono. Con un test A/B,
-un riquadro **Risultato test A/B** mostra i numeri di ciascun oggetto. Segue
-una tabella dei link con clic e clic unici.
+un riquadro **Risultato test A/B** mostra i numeri di ciascun oggetto. 
 
 ### L'email inviata
 
-In fondo, il riquadro **Email inviata** mostra l'email. Viene disegnata di
-nuovo quando apri la pagina: i merge tag mostrano valori di esempio, e brand e
-footer sono quelli di adesso, che possono essere diversi da quelli del giorno
-dell'invio. Il riquadro si carica quando ci scorri vicino. I link al suo
+In fondo, il riquadro **Anteprima come verrà inviata** mostra l'email come salvata nella campagna, con **Da**, **Risposte a** e oggetto sopra e lo stesso pulsante **Apri a dimensione reale**. Viene ricostruita quando apri la pagina: i merge tag mostrano valori di esempio e il footer segue il piano e il brand di adesso, quindi può essere diverso da quello che i destinatari hanno ricevuto il giorno dell'invio. Il riquadro si carica quando ci scorri vicino. I link al suo
 interno non fanno niente, come nell'anteprima.
 
 ### Destinatari
@@ -160,6 +148,10 @@ Qualche limite da sapere:
 
 Per trovare un destinatario, scrivi l'indirizzo completo in **Trova un
 destinatario per indirizzo completo** e seleziona **Cerca**. La corrispondenza
-è esatta e sull'indirizzo intero: la ricerca parziale non è supportata, e un
-indirizzo incompleto viene rifiutato con un messaggio che ne chiede uno
-completo. **Azzera** riporta la lista.
+è esatta e sull'indirizzo intero: la ricerca parziale non è supportata. Qualcosa che non ha la forma di un indirizzo viene rifiutato con un messaggio che ne chiede uno completo. Un indirizzo completo che non corrisponde a niente dice che nessuna email di questa campagna è andata a quell'indirizzo. Una ricerca lunga può fermarsi prima della fine e proporre **Continua la ricerca**. **Azzera** riporta la lista.
+
+### Link più cliccati
+
+Sotto la lista dei destinatari, il riquadro **Link più cliccati** mostra ogni link
+con i suoi **Click** e il numero di **Destinatari** che l'hanno cliccato. I click
+includono anche quelli degli invii di prova di questa campagna.
