@@ -1,0 +1,85 @@
+---
+title: Log delle email
+description: Leggi il log delle email nella dashboard con la lista e l'email aperta affiancate, spostati tra le email con J e K e capisci bounce e reclami in parole semplici.
+---
+
+Il **Log delle email** nella [dashboard di Tratto](https://app.tratto.email)
+elenca le email inviate dal tuo workspace. Apri **Email** nella barra
+laterale, oppure premi **Cmd+K** o **Ctrl+K** e scegli **Log delle email**
+(vedi [Palette dei comandi](/it/docs/command-palette)).
+
+## Lista e email affiancate
+
+Seleziona un'email e si apre accanto alla lista: leggi l'email e non perdi il
+punto in cui eri nella lista.
+
+- La lista ha quattro colonne: **Data**, **Destinatario**, **Oggetto** e
+  **Status**. Se un'email è andata a più persone, vedi il primo indirizzo e
+  quanti altri ce ne sono.
+- I due filtri in alto restringono la lista per status (**Tutti gli status**,
+  **Consegnata**, **Rimbalzata** e così via) e per periodo (**Ultime 24 ore**,
+  **Ultimi 7 giorni**, **Ultimi 30 giorni**, **Ultimi 90 giorni**). **Azzera
+  filtri** li toglie.
+- Se non c'è nessun filtro, e finché non premi **Carica altri**, le email
+  nuove compaiono da sole nella lista.
+- **Carica altri** in fondo alla lista porta le email più vecchie.
+- Su uno schermo stretto l'email aperta prende il posto della lista. Con
+  **Torna alla lista** ci ritorni.
+
+L'email aperta mostra intestazioni, una timeline degli eventi e un'anteprima,
+più gli allegati se l'email ne ha. Per il significato di ogni status, vedi
+[Stato delle email](/it/docs/email-status).
+
+## Spostarsi con la tastiera
+
+| Tasto | Cosa fa |
+|---|---|
+| **J** | Apre l'email successiva della lista. |
+| **K** | Apre l'email precedente della lista. |
+
+Se non c'è ancora un'email aperta, la prima pressione apre la prima. I tasti si
+fermano alla prima e all'ultima email che hai caricato: per andare oltre premi
+**Carica altri**. Ogni passo sostituisce la pagina nella cronologia del
+browser, quindi il tasto Indietro non ripercorre tutte le email che hai
+scorso.
+
+I tasti non scattano:
+
+- mentre scrivi in un campo, o con un menu o una finestra di dialogo aperti;
+- insieme a **Ctrl**, **Cmd**, **Alt** o **Shift**;
+- se hai disattivato l'impostazione **Scorciatoie da tastiera** in
+  **Impostazioni → Preferenze**. Il suo interruttore si chiama **Cambia
+  workspace con i tasti da 1 a 9** e spegne anche J e K.
+
+## Bounce e reclami in parole semplici
+
+Nella timeline, un evento **Rimbalzata** mostra tipo e sottotipo del bounce e,
+subito sotto, una breve spiegazione di cosa è successo e di cosa fare. Più in
+basso trovi lo **Stato DSN** e la risposta del server del destinatario, quando
+li ha mandati. Anche un evento **Segnalata** ha la sua spiegazione.
+
+| Bounce | Cosa ti dice la dashboard |
+|---|---|
+| Permanent, general | Hard bounce. Il server del destinatario ha rifiutato l'indirizzo in modo definitivo. Controllalo e, se è giusto, toglilo dalla tua lista. |
+| Permanent, no email | Hard bounce, ma il server non dice quale indirizzo ha fallito. Controlla il destinatario e toglilo se è sbagliato. |
+| Permanent, suppressed | Non inviata. L'indirizzo è nella suppression list perché ha dato hard bounce di recente. Toglilo dalla tua lista. |
+| Permanent, on account suppression list | Non inviata. L'indirizzo è nella suppression list dell'account, quindi non abbiamo tentato la consegna. Toglilo dalla tua lista. |
+| Permanent, on tenant suppression list | Non inviata. L'indirizzo è in una suppression list dell'infrastruttura di invio, quindi non abbiamo tentato la consegna. Toglilo dalla tua lista. |
+| Permanent, unsubscribed recipient | Non inviata. Il destinatario si è disiscritto, quindi non abbiamo tentato la consegna. Non mandargli più email di questo tipo. |
+| Permanent, email validation suppressed | Non inviata. L'indirizzo non ha superato la validazione, quindi non abbiamo tentato la consegna. Controllalo prima di inviare di nuovo. |
+| Transient, general | Soft bounce. Per ora il server ha rifiutato l'email, a volte per una risposta automatica. Più tardi puoi riprovare. |
+| Transient, mailbox full | Soft bounce. La casella del destinatario è piena. Puoi riprovare più tardi. |
+| Transient, message too large | Soft bounce. L'email è troppo grande per il server del destinatario. Alleggeriscila, per esempio togliendo gli allegati, e inviala di nuovo. |
+| Transient, content rejected | Soft bounce. Il server ha rifiutato il contenuto. Cambialo e invia di nuovo. |
+| Transient, attachment rejected | Soft bounce. Il server ha rifiutato un allegato, per tipo o per dimensione. Toglilo o cambialo e invia di nuovo. |
+| Undetermined | Il server ha mandato un bounce senza dire il motivo. Prima di inviare di nuovo controlla la risposta del server e l'indirizzo. |
+
+Per un reclamo, la dashboard ti dice che il destinatario ha segnalato l'email
+come spam e che devi smettere di scrivere a quell'indirizzo: altri reclami
+peggiorano la consegna di tutto il tuo dominio.
+
+Se un bounce ha un tipo che la dashboard non conosce, mostra il tipo e ti
+rimanda alla risposta del server per i dettagli.
+
+Le spiegazioni sono nella lingua della tua dashboard. Leggono i dati del bounce
+dell'evento, quindi compaiono per le email che hanno un evento di quel tipo.
