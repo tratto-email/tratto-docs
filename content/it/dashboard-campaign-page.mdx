@@ -1,0 +1,160 @@
+---
+title: La pagina della campagna
+description: Cosa mostra la pagina di una campagna nella dashboard per ogni stato, l'anteprima come verrà inviata, la finestra di invio e programmazione, la vista dei risultati e la lista dei destinatari con la ricerca per indirizzo esatto.
+---
+
+Apri una campagna da **Campagne** nella [dashboard di Tratto](https://app.tratto.email)
+e la pagina che trovi dipende dal suo stato. Una campagna che può ancora
+cambiare si apre con un editor e l'anteprima accanto. Una campagna già partita
+si apre con la vista dei risultati. Per gli stessi dati via API, vedi
+[Campagne](/it/docs/campaigns).
+
+| Stato | Vista |
+|---|---|
+| Bozza, programmata, in pausa | Editor con l'anteprima accanto |
+| In invio, completata | Vista dei risultati |
+
+Membri e owner di un workspace fanno le stesse cose su questa pagina. Per cosa
+può fare ciascun ruolo nel resto della dashboard, vedi [Team](/it/docs/team).
+
+## Bozza, programmata e in pausa
+
+L'intestazione mostra lo stato e il nome. In una bozza puoi rinominare la
+campagna selezionando il nome. Accanto al nome, una campagna programmata mostra
+**Programmata per il** e l'orario, nel fuso orario del tuo workspace.
+
+Cosa offre l'intestazione dipende dallo stato:
+
+- **Bozza:** **Invia…**, che apre la finestra di invio.
+- **In pausa:** **Riprendi invio**, che apre la stessa finestra.
+- **Programmata:** **Annulla programmazione**, che riporta la campagna in
+  bozza, e **Metti in pausa**. **Annulla programmazione** non c'è mentre la
+  campagna controlla i rimbalzi dopo l'invio di una prima parte della lista: in
+  quel caso usa **Metti in pausa**. Vedi
+  [L'ondata di prova](/it/docs/campaigns#ondata-di-prova).
+
+Il riquadro **Contenuto** ha l'editor. Puoi modificare e salvare il contenuto
+(**Salva contenuto**) solo in una bozza. In una campagna programmata o in
+pausa l'editor è sostituito da una nota che dice che il contenuto non è
+modificabile. Lo stesso vale per il riquadro **Impostazioni**: **Modifica**
+compare solo in una bozza. Il riquadro elenca Da, Risposte a, l'oggetto
+(**Oggetto A** e **Oggetto B** se fai un test A/B) e l'audience con il numero
+di destinatari.
+
+Una campagna in pausa, e una che aspetta il risultato della sua [ondata di prova](/it/docs/campaigns#ondata-di-prova),
+mostra i suoi numeri e i link più cliccati sotto l'editor.
+
+### Anteprima come verrà inviata
+
+Accanto all'editor, il riquadro **Anteprima come verrà inviata** mostra l'email
+come la riceverà un destinatario:
+
+- **Da** e **Risposte a** sono quelli salvati nelle impostazioni della
+  campagna. Senza Reply-To c'è scritto **nessun indirizzo**.
+- Si vede anche l'oggetto, come **Oggetto A** e **Oggetto B** se c'è un test
+  A/B.
+- I merge tag mostrano valori di esempio, non contatti veri.
+- Il footer è aggiunto, ed è lo stesso che ricevono i tuoi destinatari.
+
+Nell'anteprima non si salva niente. Segue quello che scrivi nell'editor e nei
+campi dell'oggetto, anche senza salvare: si aggiorna circa 600 millisecondi
+dopo che smetti di scrivere, e mentre lavora compare **Aggiornamento…**. Per
+tenere le modifiche usa **Salva contenuto** o salva le impostazioni.
+
+L'anteprima è limitata a 60 richieste al minuto. Se arrivi al limite, resta
+visibile l'ultima anteprima riuscita e la pagina scrive **Troppe anteprime in
+questo minuto. Vedi l'ultima riuscita: si aggiorna alla tua prossima
+modifica.** Se una bozza non si può mostrare così com'è, o l'anteprima non
+riesce ad aggiornarsi, succede lo stesso, con il suo messaggio. Se non c'è ancora un'anteprima riuscita, il messaggio del limite dice che si carica alla tua prossima modifica. Gli altri due dicono **Questa bozza non si può mostrare così com'è.** e **Non sono riuscito a caricare l'anteprima.**
+
+**Apri a dimensione reale** mostra l'email alla sua larghezza vera di 600
+pixel in una finestra, in sola lettura. **Chiudi** la chiude. Nel riquadro, se lo spazio è più stretto di circa 650 pixel, vedi l'email intera rimpicciolita invece che tagliata.
+
+L'anteprima non cambia lo stile della tua email. Il riquadro aggiunge solo uno sfondo bianco, 16 px di margine interno alla pagina e un font sans-serif di default per le email che non ne impostano uno. Se l'email imposta lo stile del proprio body, vince il suo. Un'immagine più larga del riquadro non viene rimpicciolita per starci.
+
+I link dentro un'anteprima non fanno niente con un clic normale, compresi quelli che puntano a una sezione della stessa email. Per controllare i link veri, usa un invio di test.
+
+### Invia un test
+
+In una bozza o in una campagna in pausa, **Invia un test a** prende un
+indirizzo e **Invia test** ci consegna l'email. Il test richiede la modalità
+live, e i workspace hanno un limite giornaliero di invii di test: vedi
+[Invio di test](/it/docs/campaigns#invio-di-test).
+
+### Invia o programma
+
+**Invia…** apre una finestra di conferma. Elenca i destinatari, l'oggetto e
+**Quando**, e avvisa: **Non si può annullare.** Sotto **Quando inviare** scegli
+**Invia ora** oppure **Programma**.
+
+Con **Programma** scegli **Data e ora**. L'orario è nel fuso orario del
+workspace, non in quello del tuo computer. Nella dashboard un invio programmato
+deve essere almeno 5 minuti nel futuro. Un orario già passato, o più vicino di
+5 minuti, viene rifiutato con un messaggio e il pulsante di conferma resta
+spento. Data e ora che la finestra compila da sola sono tra 6 e 7 minuti da adesso.
+
+La quota non viene verificata alla programmazione. Se al momento dell'invio le
+email rimaste nella quota non bastano, la campagna si mette in pausa a metà.
+
+Invio e programmazione, come l'invio di test, funzionano solo in modalità live.
+
+Seleziona **Conferma invio** (oppure **Programma invio**) per andare avanti.
+La finestra di una campagna in pausa si intitola **Riprendi l'invio** e il suo pulsante **Conferma ripresa**. Salta il numero dei destinatari e dice che l'invio riprende da dove si era fermato e che i contatti già raggiunti non riceveranno una seconda copia.
+
+## In invio e completata
+
+La vista dei risultati non ha l'editor. L'intestazione mostra lo stato, quando
+è partita e, mentre la campagna è in invio, **Metti in pausa**.
+
+Mentre è in invio, una nota dice che i numeri sono quelli finora e che per
+aggiornarli devi ricaricare la pagina. La pagina non si aggiorna da sola.
+
+### Tassi e conteggi
+
+Quattro riquadri mostrano **Tasso di consegna**, **Tasso di apertura**,
+**Tasso di clic** e **Tasso di bounce**. Si leggono così:
+
+- Prima che sia partito qualcosa, il riquadro mostra **Dati non ancora
+  sufficienti** invece di uno 0% che sembrerebbe vero.
+- Se tutti i destinatari hanno disattivato il tracking, **Tasso di apertura** e
+  **Tasso di clic** dicono **Tracking disattivato per tutti i destinatari**,
+  perché aperture e clic sono sconosciuti, non zero.
+
+Il riquadro **Conteggi** elenca **Destinatari totali**, **Email inviate**,
+**Saltate** e **Non tracciate**. Quando ci sono destinatari non tracciati, una
+riga spiega che i tassi di apertura e di clic li escludono. Con un test A/B,
+un riquadro **Risultato test A/B** mostra i numeri di ciascun oggetto.
+
+### L'email inviata
+
+In fondo, il riquadro **Email inviata** mostra l'email come salvata nella campagna, con **Da**, **Risposte a** e oggetto sopra e lo stesso pulsante **Apri a dimensione reale**. Viene ricostruita quando apri la pagina: i merge tag mostrano valori di esempio e il footer segue il piano e il brand di adesso, quindi può essere diverso da quello che i destinatari hanno ricevuto il giorno dell'invio. Il riquadro si carica quando ci scorri vicino. I link al suo
+interno non fanno niente con un clic normale, come nell'anteprima.
+
+### Destinatari
+
+Il riquadro **Destinatari** è chiuso. La prima volta che lo apri la lista si
+carica: 50 destinatari, poi **Carica altri** per i successivi. Ogni riga mostra
+il destinatario, lo **Stato** e quando l'email è stata **Consegnata**,
+**Aperta**, **Cliccata** e con **Bounce**. Per un destinatario senza tracking,
+sotto **Aperta** e **Cliccata** c'è **Senza tracking**, non **No**. Seleziona
+l'indirizzo di una riga per aprire quell'email. Vedi
+[Log delle email](/it/docs/email-log).
+
+Qualche limite da sapere:
+
+- La lista c'è solo in modalità live. Nella vista test il riquadro lo dice.
+- Le email vengono conservate per 90 giorni dall'invio. Dopo, il riquadro dice
+  che la lista per questa campagna non c'è più.
+- Mentre la campagna è in invio la lista è parziale e si riempie man mano che
+  le email partono. **Aggiorna** la ricarica. Niente si aggiorna da solo.
+- I numeri sono quelli del momento in cui la pagina si è caricata.
+
+Per trovare un destinatario, scrivi l'indirizzo completo in **Trova un
+destinatario per indirizzo completo** e seleziona **Cerca**. La corrispondenza
+è esatta e sull'indirizzo intero. La ricerca parziale non è supportata. Qualcosa che non ha la forma di un indirizzo viene rifiutato con un messaggio che ne chiede uno completo. Un indirizzo completo che non corrisponde a niente dice che nessuna email di questa campagna è andata a quell'indirizzo. Una ricerca lunga può fermarsi prima della fine e proporre **Continua la ricerca**. **Azzera** riporta la lista.
+
+### Link più cliccati
+
+Sotto la lista dei destinatari, il riquadro **Link più cliccati** mostra ogni link
+con i suoi **Click** e il numero di **Destinatari** che l'hanno cliccato. I click
+includono anche quelli degli invii di prova di questa campagna.
