@@ -39,6 +39,9 @@ goes for the **Settings** tile: **Edit** appears only on a draft. The tile
 lists From, Reply-To, the subject (**Subject A** and **Subject B** when you
 run an A/B test) and the audience with its recipient count.
 
+A paused campaign, and one waiting on its [probe wave](/en/docs/campaigns#probe-wave),
+shows its numbers and its most clicked links below the editor.
+
 ### Preview as sent
 
 Beside the editor, the **Preview as sent** tile shows the email as a
@@ -67,7 +70,7 @@ dialog, read-only. Select **Close** to leave it. In the tile, a frame narrower t
 
 The preview does not restyle your email. The frame only adds a white background, 16 px of page padding and a default sans-serif font for emails that set none. An email that sets its own body style overrides them. An image wider than the frame is not shrunk to fit.
 
-Links inside a preview do nothing when you click them, and that includes links to a section of the same email. To check real links, use a test send.
+Links inside a preview do nothing on a plain click, and that includes links to a section of the same email. To check real links, use a test send.
 
 ### Send a test
 
@@ -118,12 +121,12 @@ rate**. They read as follows:
 The **Counts** tile lists **Total recipients**, **Emails sent**, **Skipped**
 and **Untracked**. When some recipients are untracked, a line says that open
 and click rates exclude them. With an A/B test, an **A/B test result** tile
-shows the figures of each subject. 
+shows the figures of each subject.
 
 ### The sent email
 
 At the bottom, the **Preview as sent** tile shows the email as saved in the campaign, with **From**, **Reply-To** and the subject above it and the same **Open at full size** button. It is built again when you open the page: merge tags show sample values, and the footer follows your current plan and brand, so it may differ from what recipients got on the day of the send.
-The tile loads when you scroll near it. Links in it do nothing when clicked,
+The tile loads when you scroll near it. Links in it do nothing on a plain click,
 as in the preview.
 
 ### Recipients
@@ -145,7 +148,7 @@ Some limits to know:
 - The numbers are the ones at the moment the page loaded.
 
 To find one recipient, type the full address in **Find a recipient by full
-address** and select **Find**. The match is exact and on the complete address:
+address** and select **Find**. The match is exact and on the complete address.
 Partial searches are not supported. Something that is not shaped like an address is refused with a message asking for a complete one. A complete address that matches nothing says no email of this campaign went to it. A long search can stop early and offer **Keep searching**. **Clear** brings the list back.
 
 ### Most clicked links
