@@ -1,0 +1,171 @@
+---
+title: Panoramica e Analytics
+description: Cosa mostrano le pagine Panoramica e Analytics della dashboard, come leggere il grafico con il mouse, la tastiera o in tabella, come confrontare con il periodo precedente e perché su 180 giorni e 1 anno un tasso può superare il 100%.
+---
+
+La [dashboard di Tratto](https://app.tratto.email) ha due pagine per capire
+come stanno andando i tuoi invii. **Panoramica** è la pagina in cui arrivi: un
+mosaico di tile con ciò che oggi richiede la tua attenzione. **Analytics** serve
+a leggere una metrica nel tempo. Per gli stessi numeri via API, vedi
+[Analytics](/it/docs/analytics).
+
+## Panoramica
+
+In alto la pagina dice quante email sono state inviate oggi, con il fuso orario
+che definisce "oggi". Due pulsanti, **7 giorni** e **30 giorni**, scelgono la
+finestra di **Inviate**, **Consegnate** e del grafico. Di default sono 30 giorni.
+
+| Tile | Cosa mostra | Dove porta |
+|---|---|---|
+| **Richiede attenzione** | Un conteggio per ogni problema diverso da zero: email fallite nelle ultime 24 ore, email ferme in coda da oltre 15 minuti, webhook in errore o disabilitati, campagne in pausa per quota esaurita. Se è tutto a zero il tile non c'è. | Ogni riga apre la pagina giusta: **Email** (filtrata per fallite per la prima), **Webhooks** o **Campagne** (filtrata per in pausa). |
+| **Prossimi passi** | Fino a tre cose che il workspace non ha ancora fatto, per esempio verificare un dominio, inviare la prima email, importare i contatti o creare una chiave API. Se non resta niente il tile non c'è. | Ogni passo apre la pagina dove lo fai. |
+| **Inviate** | Le email inviate da questo workspace nella finestra e la variazione rispetto alla finestra precedente della stessa lunghezza, per esempio `+12% rispetto ai 30 giorni precedenti`. Se nella finestra precedente non hai inviato niente, lo dice invece di mostrare una percentuale. Se non hai inviato niente neanche ora, propone **Invia un'email**. | **Invia un'email** apre **Email**. |
+| **Consegnate** | Email consegnate sul totale delle inviate nella finestra, in percentuale. Non supera mai il 100%. Sotto, i tassi di hard bounce e di reclami degli ultimi 7 giorni, e un'etichetta per ciascuno: **Nella norma**, **Da tenere d'occhio**, **Fuori soglia** o **Campione troppo piccolo per un tasso**. | Nessuna. |
+| **Quota del piano** | Le email usate questo mese rispetto al limite del piano, con una barra. Dopo i primi tre giorni del mese aggiunge una previsione: quanta parte del limite raggiungi a fine mese a questo ritmo, oppure il giorno del mese in cui arrivi al limite. Su un piano senza limite mensile mostra il conteggio e lo dice. | Nessuna. |
+| **Aperture** | Un grafico delle email consegnate e delle aperture uniche al giorno, sulla stessa finestra. Sotto, la data fino a cui arriva. | **Analytics** nel titolo del tile apre la pagina Analytics. |
+| **Domini** | Quanti domini sono verificati sul totale e uno stato per ciascuno dei primi tre domini. | **Tutti** apre **Domini**. |
+| **Campagne** | Le ultime campagne in una tabella con **Nome**, **Stato**, **Destinatari** e **Aperture** (aperte sulle consegnate, oppure "nessun dato" se non è stato consegnato niente). Sotto, quante campagne sono in invio, quante programmate e quanti flow attivi. | Il nome apre la campagna. **Tutte** apre **Campagne**. |
+
+In questa pagina convivono due ambiti, e non si mescolano. **Inviate**,
+**Consegnate** e il grafico riguardano questo workspace. **Quota del piano**
+riguarda il tuo account: conta tutto il mese ed è condivisa da tutti i
+workspace che possiedi. Per questo non viene mai confrontata con **Inviate**.
+
+### Stato dei domini
+
+Il tile **Domini** mostra uno stato per ogni dominio:
+
+- **Verificato**.
+- **DNS in attesa da 3 giorni** (oppure **DNS in attesa da oggi**): i giorni
+  passati da quando hai aggiunto il dominio.
+- **Verifica non riuscita**.
+
+Il tile non mostra SPF, DKIM e DMARC uno per uno. Per quello apri la pagina
+**Domini**: vedi [Domini](/it/docs/domains).
+
+### Vista Test
+
+Quando l'interruttore Live/Test è su Test, i pulsanti **7 giorni** e **30
+giorni** spariscono. **Inviate**, **Consegnate** e **Aperture** dicono `Solo
+dati Live. Passa a Live per vederli.` Gli altri tile continuano a funzionare.
+Per cos'è la modalità test, vedi [Modalità test](/it/docs/test-mode).
+
+### Membri e owner
+
+Se sei entrato nel workspace come membro, alcune parti della pagina cambiano:
+
+- **Quota del piano** mostra solo **Quota disponibile** o **Quota esaurita**,
+  non il conteggio e la percentuale.
+- **Richiede attenzione** non include i webhook in errore.
+- **Prossimi passi** non include ciò che può fare solo l'owner: verificare un
+  dominio, impostare il mittente predefinito e creare una chiave API.
+- **Domini**, se non c'è nessun dominio, dice **Ancora nessun dominio.** invece
+  di proporti di verificarne uno.
+
+Per cosa può fare ogni ruolo, vedi [Team](/it/docs/team).
+
+## Analytics
+
+Apri **Analytics** nella barra laterale, oppure premi **Cmd+K** o **Ctrl+K** e
+sceglila (vedi [Palette dei comandi](/it/docs/command-palette)).
+
+### Periodo
+
+I pulsanti in alto scelgono il periodo: **7d**, **30d**, **90d**, **180d** e
+**1y**. Di default è **30d**. Il periodo cambia sia i tile sia il grafico.
+
+I periodi fino a 90 giorni sono in tempo reale. L'ultimo giorno è quello di
+oggi, che non è ancora finito. **180d** e **1y** leggono un aggregato calcolato
+una volta al giorno, quindi finiscono a ieri, e la pagina avvisa che i numeri
+di oggi potrebbero non essere ancora riflessi.
+
+### Tile
+
+I tile mostrano i totali del periodo: **Email inviate**, **Tasso consegna**,
+**Tasso apertura**, **Tasso clic**, **Tasso bounce**, **Tempo medio di
+consegna** e **Reclami**. Un tile dice **Dati non ancora sufficienti** quando
+non ha niente da calcolare. Per come è definito ogni numero, vedi
+[Analytics](/it/docs/analytics#rates).
+
+Ogni tile tranne **Tempo medio di consegna** è un pulsante. Selezionane uno e il
+grafico qui sotto mostra quella metrica. All'apertura è selezionato **Email
+inviate**.
+
+### Il grafico
+
+Il grafico mostra una metrica al giorno. I conteggi (**Email inviate**,
+**Reclami**) sono barre. I tassi sono una linea. Ogni metrica ha la sua scala
+verticale, così un picco di invii non appiattisce un tasso.
+
+- Su **Email inviate**, due pulsanti sotto il titolo, **Inviate** e
+  **Consegnate**, mostrano o nascondono ogni serie. Una delle due resta sempre
+  visibile.
+- Un tasso è calcolato sui conteggi di quel giorno. In un giorno senza invii la
+  linea si interrompe e il giorno dice **Nessun invio**: non viene disegnato
+  come 0%.
+- I giorni sono in UTC. Il giorno corrente è segnato **oggi (UTC), dati in
+  arrivo**, perché i suoi numeri stanno ancora arrivando. Non leggerlo come un
+  calo.
+- Se nel periodo ci sono troppe email per disegnare il grafico, la pagina ti
+  chiede di scegliere un periodo più breve.
+
+#### Leggere i numeri
+
+Con il mouse, passa sopra il grafico: una linea segna il giorno e un riquadro
+accanto mostra i numeri. Per un tasso il riquadro mostra anche i conteggi che lo
+compongono, per esempio `12 consegnate su 14 inviate`.
+
+Su uno schermo più stretto di 640 pixel non c'è nessun riquadro sopra il
+grafico. Gli stessi numeri compaiono in una riga sopra il grafico. Tocca un
+giorno per leggerlo.
+
+Da tastiera, premi **Tab** per arrivare al grafico. È una sola tappa.
+
+| Tasto | Cosa fa |
+|---|---|
+| **Freccia sinistra** | Va al giorno precedente. |
+| **Freccia destra** | Va al giorno successivo. |
+| **Home** | Salta al primo giorno. |
+| **Fine** | Salta all'ultimo giorno. |
+
+Ogni spostamento viene annunciato agli screen reader.
+
+Per vedere tutto il periodo insieme, scegli **Mostra come tabella**. La tabella
+ha una riga per ogni giorno, con i conteggi (**Inviate**, **Consegnate**,
+**Aperte**, **Cliccate**, **Bounce**, **Reclami**) e i quattro tassi. Anche in
+tabella il giorno corrente è segnato.
+
+#### Confronto con il periodo precedente
+
+Scegli **Confronta con il periodo precedente** per disegnare sullo stesso
+grafico il periodo subito prima di questo, giorno per giorno, con le sue date
+sotto la legenda. In tabella il periodo precedente aggiunge le sue colonne.
+
+Il confronto è spento quando apri la pagina e non viene ricordato. Esiste solo
+su **7d** e **30d**, nella vista Live. Sugli altri periodi e nella vista Test il
+pulsante resta, con una nota che lo spiega, e non fa niente. Se il confronto
+richiede troppe email, il grafico mostra solo il periodo corrente e ti offre
+**Disattiva il confronto**.
+
+#### 180 giorni e 1 anno
+
+Su questi periodi il grafico mostra totali settimanali e non giornalieri,
+perché un anno di barre giornaliere non sta in uno schermo. Una settimana
+comincia il primo giorno del periodo, quindi non sono settimane di calendario.
+L'ultima può essere parziale: lo dice, per esempio `settimana parziale, 3 su 7
+giorni`, così non si legge come un calo.
+
+Su questi periodi un tasso può superare il 100%. Gli eventi vengono contati nel
+giorno in cui avvengono, non nel giorno in cui l'email è stata inviata, quindi
+una settimana può contenere eventi di email inviate la settimana prima. Il
+grafico non taglia la linea al 100%. Lo scrive: `I tassi settimanali
+confrontano gli eventi di ogni settimana con gli invii della stessa settimana,
+quindi possono superare il 100%.`
+
+### Vista Test
+
+Nella vista Test i periodi **180d** e **1y** sono disattivati, perché
+l'aggregato che leggono contiene solo dati Live. Passa il mouse su un pulsante
+disattivato per leggerne il motivo. Se ne avevi scelto uno prima di passare a
+Test, la pagina mostra gli ultimi 90 giorni e lo dice. La tua scelta torna
+quando torni su Live.
