@@ -5,13 +5,13 @@ description: Cosa mostra la pagina di una campagna nella dashboard per ogni stat
 
 Apri una campagna da **Campagne** nella [dashboard di Tratto](https://app.tratto.email)
 e la pagina che trovi dipende dal suo stato. Una campagna che può ancora
-cambiare si apre con un editor e l'anteprima accanto. Una campagna già partita
+cambiare si apre con un editor e il riquadro **Anteprima come verrà inviata**. Una campagna già partita
 si apre con la vista dei risultati. Per gli stessi dati via API, vedi
 [Campagne](/it/docs/campaigns).
 
 | Stato | Vista |
 |---|---|
-| Bozza, programmata, in pausa | Editor con l'anteprima accanto |
+| Bozza, programmata, in pausa | Editor e riquadro **Anteprima come verrà inviata** |
 | In invio, completata | Vista dei risultati |
 
 Membri e owner di un workspace fanno le stesse cose su questa pagina. Per cosa
@@ -36,23 +36,51 @@ Cosa offre l'intestazione dipende dallo stato:
 Il riquadro **Contenuto** ha l'editor. Puoi modificare e salvare il contenuto
 (**Salva contenuto**) solo in una bozza. In una campagna programmata o in
 pausa l'editor è sostituito da una nota che dice che il contenuto non è
-modificabile. Lo stesso vale per il riquadro **Impostazioni**: **Modifica**
-compare solo in una bozza. Il riquadro elenca Da, Risposte a, l'oggetto
-(**Oggetto A** e **Oggetto B** se fai un test A/B) e l'audience con il numero
-di destinatari.
+modificabile.
+
+Le impostazioni della campagna sono il blocco **Impostazioni** nella colonna di destra, descritto in
+[Anteprima come verrà inviata](#anteprima-come-verrà-inviata).
 
 Una campagna in pausa, e una che aspetta il risultato della sua [ondata di prova](/it/docs/campaigns#ondata-di-prova),
 mostra i suoi numeri e i link più cliccati sotto l'editor.
 
+### L'editor Markdown in una bozza
+
+Quando una bozza è scritta in Markdown, l'editor riempie da solo l'area del
+contenuto. Non ha un'anteprima sua accanto al sorgente: l'unica anteprima è il
+riquadro **Anteprima come verrà inviata**, descritto qui sotto. I warning del
+Markdown compaiono direttamente sotto l'editor. Quando la campagna salvata ha dei warning, un
+riquadro **Avvisi** a tutta larghezza sotto li elenca. Se generi una bozza con
+l'assistente, la bozza generata compare sotto il tuo testo, con **Usa questo**,
+**Rigenera** e **Scarta** sotto di essa. Le campagne HTML, che usano l'editor
+visuale, non cambiano. L'[editor dei template](/it/docs/emailmd-dashboard) è
+diverso: mostra il sorgente a sinistra e una preview live a destra.
+
 ### Anteprima come verrà inviata
 
-Accanto all'editor, il riquadro **Anteprima come verrà inviata** mostra l'email
-come la riceverà un destinatario:
+La colonna di destra ha il riquadro **Anteprima come verrà inviata**. Dall'alto
+c'è il titolo con il pulsante **Apri a dimensione reale**, poi il blocco
+**Impostazioni**, poi l'email come la riceverà un destinatario, poi l'invio di
+test.
 
-- **Da** e **Risposte a** sono quelli salvati nelle impostazioni della
-  campagna. Senza Reply-To c'è scritto **nessun indirizzo**.
-- Si vede anche l'oggetto, come **Oggetto A** e **Oggetto B** se c'è un test
-  A/B.
+Il blocco **Impostazioni** elenca queste righe:
+
+- **To** è il nome dell'audience (**Tutti i contatti** se non ne hai scelta
+  una), il numero di destinatari e un link **Vedi destinatari**.
+- **From** e **Reply-To**. Senza Reply-To c'è scritto **nessun indirizzo**.
+- **Subject**, oppure **Subject A** e **Subject B** se c'è un test A/B.
+
+Una matita accanto al titolo **Impostazioni** (**Modifica impostazioni**) apre
+la finestra dove le cambi. C'è solo in una bozza. In una campagna programmata o
+in pausa la matita non c'è e il blocco dice perché le impostazioni non si
+possono modificare.
+
+Finché l'anteprima è disponibile, le righe mostrano quello che l'anteprima ha
+renderizzato, quindi compaiono le modifiche all'oggetto non ancora salvate e i
+valori di esempio dei merge tag. Altrimenti mostrano la campagna salvata.
+
+L'anteprima vera e propria:
+
 - I merge tag mostrano valori di esempio, non contatti veri.
 - Il footer è aggiunto, ed è lo stesso che ricevono i tuoi destinatari.
 
@@ -127,7 +155,7 @@ un riquadro **Risultato test A/B** mostra i numeri di ciascun oggetto.
 
 ### L'email inviata
 
-In fondo, il riquadro **Email inviata** mostra l'email come salvata nella campagna, con **Da**, **Risposte a** e oggetto sopra e lo stesso pulsante **Apri a dimensione reale**. Viene ricostruita quando apri la pagina: i merge tag mostrano valori di esempio e il footer segue il piano e il brand di adesso, quindi può essere diverso da quello che i destinatari hanno ricevuto il giorno dell'invio. Il riquadro si carica quando ci scorri vicino. I link al suo
+In fondo, il riquadro **Email inviata** mostra l'email come salvata nella campagna, con **From**, **Reply-To** e **Subject** sopra e lo stesso pulsante **Apri a dimensione reale**. Viene ricostruita quando apri la pagina: i merge tag mostrano valori di esempio e il footer segue il piano e il brand di adesso, quindi può essere diverso da quello che i destinatari hanno ricevuto il giorno dell'invio. Il riquadro si carica quando ci scorri vicino. I link al suo
 interno non fanno niente con un clic normale, come nell'anteprima.
 
 ### Destinatari

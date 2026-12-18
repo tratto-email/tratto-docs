@@ -5,13 +5,13 @@ description: What the campaign page of the dashboard shows for each status, the 
 
 Open a campaign from **Campaigns** in the [Tratto dashboard](https://app.tratto.email)
 and the page you get depends on its status. A campaign that can still change
-opens an editor with a preview beside it. A campaign that has gone out opens a
+opens an editor with the **Preview as sent** tile. A campaign that has gone out opens a
 results view. For the same data through the API, see
 [Campaigns](/en/docs/campaigns).
 
 | Status | View |
 |---|---|
-| Draft, scheduled, paused | Editor with the preview beside it |
+| Draft, scheduled, paused | Editor and the **Preview as sent** tile |
 | Sending, completed | Results view |
 
 Members and owners of a workspace do the same things on this page. See
@@ -34,23 +34,50 @@ What the header offers depends on the status:
 
 The **Content** tile has the editor. You can edit and save the content
 (**Save content**) only on a draft. On a scheduled or paused campaign the
-editor is replaced by a note that the content can't be edited. The same
-goes for the **Settings** tile: **Edit** appears only on a draft. The tile
-lists From, Reply-To, the subject (**Subject A** and **Subject B** when you
-run an A/B test) and the audience with its recipient count.
+editor is replaced by a note that the content can't be edited.
+
+The campaign settings are the **Settings** block in the right column, described under
+[Preview as sent](#preview-as-sent).
 
 A paused campaign, and one waiting on its [probe wave](/en/docs/campaigns#probe-wave),
 shows its numbers and its most clicked links below the editor.
 
+### The Markdown editor in a draft
+
+When a draft is written in Markdown, the editor fills the content area on its
+own. It has no preview of its own beside the source: the only preview is the
+**Preview as sent** tile, described below. Markdown warnings appear directly
+under the editor. When the saved campaign has warnings, a full-width
+**Warnings** tile below lists them. If you generate a draft with the assistant, the generated
+draft appears below your text, with **Use this**, **Regenerate** and **Discard**
+under it. HTML campaigns, which use the visual editor, are not affected. The
+[template editor](/en/docs/emailmd-dashboard) is different: it shows the
+source on the left and a live preview on the right.
+
 ### Preview as sent
 
-Beside the editor, the **Preview as sent** tile shows the email as a
-recipient will get it:
+The right column holds the **Preview as sent** tile. From the top it has the
+title with the **Open at full size** button, then the **Settings** block, then
+the email as a recipient will get it, then the test send.
 
-- **From** and **Reply-To** are the ones saved in the campaign settings. With
-  no Reply-To it reads **none**.
-- The subject is shown too, as **Subject A** and **Subject B** when there is
-  an A/B test.
+The **Settings** block lists these rows:
+
+- **To** is the audience name (**All contacts** when none is set), the
+  recipient count and a **View recipients** link.
+- **From** and **Reply-To**. With no Reply-To it reads **none**.
+- **Subject**, or **Subject A** and **Subject B** when there is an A/B test.
+
+A pencil next to the **Settings** title (**Edit settings**) opens the dialog
+where you change them. It is there only on a draft. On a scheduled or paused
+campaign there is no pencil and the block says why the settings can't be
+edited.
+
+While the preview is available, the rows show what the preview rendered, so
+unsaved subject edits and sample merge-tag values appear. Otherwise they show
+the saved campaign. The labels stay in English in the Italian dashboard too.
+
+The preview itself:
+
 - Merge tags show sample values, not real contacts.
 - The footer is added, the same one your recipients get.
 
