@@ -5,13 +5,13 @@ description: Cosa mostra la pagina di una campagna nella dashboard per ogni stat
 
 Apri una campagna da **Campagne** nella [dashboard di Tratto](https://app.tratto.email)
 e la pagina che trovi dipende dal suo stato. Una campagna che può ancora
-cambiare si apre con un editor e l'anteprima accanto. Una campagna già partita
+cambiare si apre con un editor e il riquadro **Anteprima come verrà inviata**. Una campagna già partita
 si apre con la vista dei risultati. Per gli stessi dati via API, vedi
 [Campagne](/it/docs/campaigns).
 
 | Stato | Vista |
 |---|---|
-| Bozza, programmata, in pausa | Editor con l'anteprima accanto |
+| Bozza, programmata, in pausa | Editor e riquadro **Anteprima come verrà inviata** |
 | In invio, completata | Vista dei risultati |
 
 Membri e owner di un workspace fanno le stesse cose su questa pagina. Per cosa
@@ -44,9 +44,20 @@ di destinatari.
 Una campagna in pausa, e una che aspetta il risultato della sua [ondata di prova](/it/docs/campaigns#ondata-di-prova),
 mostra i suoi numeri e i link più cliccati sotto l'editor.
 
+### L'editor Markdown in una bozza
+
+Quando una bozza è scritta in Markdown, l'editor riempie da solo l'area del
+contenuto. Non ha un'anteprima sua accanto al sorgente: l'unica anteprima è il
+riquadro **Anteprima come verrà inviata**, descritto qui sotto. I warning del
+Markdown compaiono direttamente sotto l'editor. Se generi una bozza con
+l'assistente, la bozza generata compare sotto il tuo testo, con **Usa**,
+**Rigenera** e **Scarta** sotto di essa. Le campagne HTML, che usano l'editor
+visuale, non cambiano. L'[editor dei template](/it/docs/emailmd-dashboard) è
+diverso: mostra il sorgente a sinistra e una preview live a destra.
+
 ### Anteprima come verrà inviata
 
-Accanto all'editor, il riquadro **Anteprima come verrà inviata** mostra l'email
+Il riquadro **Anteprima come verrà inviata** mostra l'email
 come la riceverà un destinatario:
 
 - **Da** e **Risposte a** sono quelli salvati nelle impostazioni della
