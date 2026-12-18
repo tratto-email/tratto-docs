@@ -36,10 +36,11 @@ Cosa offre l'intestazione dipende dallo stato:
 Il riquadro **Contenuto** ha l'editor. Puoi modificare e salvare il contenuto
 (**Salva contenuto**) solo in una bozza. In una campagna programmata o in
 pausa l'editor è sostituito da una nota che dice che il contenuto non è
-modificabile. Lo stesso vale per il riquadro **Impostazioni**: **Modifica**
-compare solo in una bozza. Il riquadro elenca Da, Risposte a, l'oggetto
-(**Oggetto A** e **Oggetto B** se fai un test A/B) e l'audience con il numero
-di destinatari.
+modificabile.
+
+Le impostazioni della campagna non sono più un riquadro a sé. Sono il blocco
+**Impostazioni** nella colonna di destra, descritto in
+[Anteprima come verrà inviata](#anteprima-come-verrà-inviata).
 
 Una campagna in pausa, e una che aspetta il risultato della sua [ondata di prova](/it/docs/campaigns#ondata-di-prova),
 mostra i suoi numeri e i link più cliccati sotto l'editor.
@@ -57,13 +58,29 @@ diverso: mostra il sorgente a sinistra e una preview live a destra.
 
 ### Anteprima come verrà inviata
 
-Il riquadro **Anteprima come verrà inviata** mostra l'email
-come la riceverà un destinatario:
+La colonna di destra ha il riquadro **Anteprima come verrà inviata**. Dall'alto
+c'è il titolo con il pulsante **Apri a dimensione reale**, poi il blocco
+**Impostazioni**, poi l'email come la riceverà un destinatario, poi l'invio di
+test.
 
-- **Da** e **Risposte a** sono quelli salvati nelle impostazioni della
-  campagna. Senza Reply-To c'è scritto **nessun indirizzo**.
-- Si vede anche l'oggetto, come **Oggetto A** e **Oggetto B** se c'è un test
-  A/B.
+Il blocco **Impostazioni** elenca queste righe:
+
+- **To** è il nome dell'audience (**Tutti i contatti** se non ne hai scelta
+  una), il numero di destinatari e un link **Vedi destinatari**.
+- **From** e **Reply-To**. Senza Reply-To c'è scritto **nessun indirizzo**.
+- **Subject**, oppure **Subject A** e **Subject B** se c'è un test A/B.
+
+Una matita accanto al titolo **Impostazioni** (**Modifica impostazioni**) apre
+la finestra dove le cambi. C'è solo in una bozza. In una campagna programmata o
+in pausa la matita non c'è e il blocco dice perché le impostazioni non si
+possono modificare.
+
+Finché l'anteprima è disponibile, le righe mostrano quello che l'anteprima ha
+renderizzato, quindi compaiono le modifiche all'oggetto non ancora salvate e i
+valori di esempio dei merge tag. Altrimenti mostrano la campagna salvata.
+
+L'anteprima vera e propria:
+
 - I merge tag mostrano valori di esempio, non contatti veri.
 - Il footer è aggiunto, ed è lo stesso che ricevono i tuoi destinatari.
 
@@ -138,7 +155,7 @@ un riquadro **Risultato test A/B** mostra i numeri di ciascun oggetto.
 
 ### L'email inviata
 
-In fondo, il riquadro **Email inviata** mostra l'email come salvata nella campagna, con **Da**, **Risposte a** e oggetto sopra e lo stesso pulsante **Apri a dimensione reale**. Viene ricostruita quando apri la pagina: i merge tag mostrano valori di esempio e il footer segue il piano e il brand di adesso, quindi può essere diverso da quello che i destinatari hanno ricevuto il giorno dell'invio. Il riquadro si carica quando ci scorri vicino. I link al suo
+In fondo, il riquadro **Email inviata** mostra l'email come salvata nella campagna, con **From**, **Reply-To** e **Subject** sopra e lo stesso pulsante **Apri a dimensione reale**. Viene ricostruita quando apri la pagina: i merge tag mostrano valori di esempio e il footer segue il piano e il brand di adesso, quindi può essere diverso da quello che i destinatari hanno ricevuto il giorno dell'invio. Il riquadro si carica quando ci scorri vicino. I link al suo
 interno non fanno niente con un clic normale, come nell'anteprima.
 
 ### Destinatari
