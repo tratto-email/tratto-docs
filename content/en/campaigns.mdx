@@ -206,6 +206,10 @@ The subject line and the plain-text part get the value as it is. Links keep
 working: `{{unsubscribe_url}}` inside an `href` and click tracking are not
 affected. The same rule applies to [flow](/en/docs/flows) emails.
 
+This covers campaign and flow emails only. Emails sent through the API with
+[`POST /v1/emails`](/en/docs/send-email) are not covered by it yet: there,
+variables go into the HTML as they are.
+
 ### Why the check exists on campaigns and not on templates
 
 A campaign is sent to contacts, so Tratto knows the four names above and can

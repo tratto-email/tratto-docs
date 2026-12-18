@@ -213,6 +213,10 @@ continuano a funzionare: `{{unsubscribe_url}}` dentro un `href` e il click
 tracking non cambiano. La stessa regola vale per le email dei
 [flow](/it/docs/flows).
 
+Questo vale solo per le email di campagne e flow. Le email inviate via API con
+[`POST /v1/emails`](/it/docs/send-email) per ora non sono coperte: lì le
+variabili entrano nell'HTML così come sono.
+
 ### Perché il controllo esiste sulle campagne e non sui template
 
 Una campagna viene inviata a dei contatti, quindi Tratto conosce i quattro nomi
