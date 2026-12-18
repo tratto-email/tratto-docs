@@ -73,12 +73,16 @@ campaign there is no pencil and the block says why the settings can't be
 edited.
 
 While the preview is available, the rows show what the preview rendered, so
-unsaved subject edits and sample merge-tag values appear. Otherwise they show
-the saved campaign. The labels stay in English in the Italian dashboard too.
+unsaved subject edits and the merge-tag values of the preview appear.
+Otherwise they show the saved campaign. The labels stay in English in the Italian dashboard too.
 
 The preview itself:
 
-- Merge tags show sample values, not real contacts.
+- Merge tags are filled with a real contact's data: the newest subscribed
+  contact in the campaign audience, or in the whole workspace when the
+  campaign has no audience. A field that contact has no value for stays
+  empty, as it will in the real send.
+- With no subscribed contact to use, merge tags show sample values.
 - The footer is added, the same one your recipients get.
 
 Nothing in the preview is saved. It follows what you type in the editor and in

@@ -194,6 +194,18 @@ in it: `Hi {{companyName}} customer` is delivered as `Hi  customer`. Nothing
 in the inbox shows that a variable was ever there, which is why the draft is
 the place to catch it.
 
+### Values are inserted as text [#values-as-text]
+
+In the HTML part of the email, each value is HTML-escaped: `&`, `<`, `>`, `"`
+and `'` are written as their HTML entities. A contact whose first name is
+`<b>Ada</b>` gets that text on screen, not the word Ada in bold, so a contact
+field can never carry markup into the message. If you want formatting, put it
+in the content around the variable, not in the contact field.
+
+The subject line and the plain-text part get the value as it is. Links keep
+working: `{{unsubscribe_url}}` inside an `href` and click tracking are not
+affected. The same rule applies to [flow](/en/docs/flows) emails.
+
 ### Why the check exists on campaigns and not on templates
 
 A campaign is sent to contacts, so Tratto knows the four names above and can

@@ -122,7 +122,7 @@ Il `config` di ogni step è `{ chiave: stringa }`, come i trigger — l'API non 
 { "id": "s0", "type": "send_email", "config": { "templateId": "tmpl_abc123", "subject": "Benvenuto", "from": "hello@tuodominio.com", "fromName": "La tua azienda" } }
 ```
 
-**Variabili disponibili nel template:** `email`, `firstName`, `lastName` del contatto, e ogni chiave nei `customFields` del contatto vengono passate automaticamente come `{{token}}` — non serve dichiararle sullo step. Se un contatto ha `customFields: { "position": "42" }`, un template contenente `{{position}}` renderizza `42` per quell'invio, senza configurazione aggiuntiva.
+**Variabili disponibili nel template:** `email`, `firstName`, `lastName` del contatto, e ogni chiave nei `customFields` del contatto vengono passate automaticamente come `{{token}}`. Non serve dichiararle sullo step. Se un contatto ha `customFields: { "position": "42" }`, un template contenente `{{position}}` renderizza `42` per quell'invio, senza configurazione aggiuntiva. Nella parte HTML i valori entrano come testo (con l'escape HTML), mentre l'oggetto e la parte in testo semplice li ricevono così come sono: vedi [I valori entrano come testo](/it/docs/campaigns#values-as-text).
 
 ### `wait`
 

@@ -199,6 +199,20 @@ il segnaposto a schermo. Sparisce, e la frase intorno arriva con un buco:
 nella casella del destinatario, dice che lì c'era una variabile: è per questo
 che il punto in cui accorgersene è la bozza.
 
+### I valori entrano come testo [#values-as-text]
+
+Nella parte HTML dell'email ogni valore passa per l'escape HTML: `&`, `<`, `>`,
+`"` e `'` diventano le rispettive entità HTML. Un contatto che si chiama
+`<b>Ada</b>` vede a schermo proprio quel testo, non la parola Ada in grassetto,
+quindi un campo del contatto non può mai portare markup dentro il messaggio. Se
+vuoi una formattazione, mettila nel contenuto intorno alla variabile, non nel
+campo del contatto.
+
+L'oggetto e la parte in testo semplice ricevono il valore così com'è. I link
+continuano a funzionare: `{{unsubscribe_url}}` dentro un `href` e il click
+tracking non cambiano. La stessa regola vale per le email dei
+[flow](/it/docs/flows).
+
 ### Perché il controllo esiste sulle campagne e non sui template
 
 Una campagna viene inviata a dei contatti, quindi Tratto conosce i quattro nomi
