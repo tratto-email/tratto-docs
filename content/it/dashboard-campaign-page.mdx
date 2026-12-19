@@ -77,11 +77,21 @@ possono modificare.
 
 Finché l'anteprima è disponibile, le righe mostrano quello che l'anteprima ha
 renderizzato, quindi compaiono le modifiche all'oggetto non ancora salvate e i
-valori di esempio dei merge tag. Altrimenti mostrano la campagna salvata.
+valori dei merge tag usati dall'anteprima. Altrimenti mostrano la campagna
+salvata.
 
 L'anteprima vera e propria:
 
-- I merge tag mostrano valori di esempio, non contatti veri.
+- I merge tag sono riempiti con i dati di un contatto vero: l'ultimo contatto
+  iscritto dell'audience della campagna, o dell'intero workspace se la
+  campagna non ha un'audience. Un campo che quel contatto non ha resta vuoto,
+  come succederà nell'invio vero.
+- Se non c'è nessun contatto iscritto da usare, i merge tag mostrano valori di
+  esempio.
+- L'anteprima riempie le stesse variabili dell'invio vero: `email`,
+  `firstName` e `lastName`. Ogni altro merge tag, per esempio uno per un campo
+  personalizzato, resta vuoto sia nell'anteprima sia nell'invio. Vedi
+  [Variabili di una campagna](/it/docs/campaigns#campaign-variables).
 - Il footer è aggiunto, ed è lo stesso che ricevono i tuoi destinatari.
 
 Nell'anteprima non si salva niente. Segue quello che scrivi nell'editor e nei

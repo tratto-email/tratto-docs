@@ -122,7 +122,7 @@ Every step's `config` is `{ key: string }`, same as triggers — the API doesn't
 { "id": "s0", "type": "send_email", "config": { "templateId": "tmpl_abc123", "subject": "Welcome", "from": "hello@yourdomain.com", "fromName": "Your Company" } }
 ```
 
-**Variables available in the template:** the contact's `email`, `firstName`, `lastName`, and every key in the contact's `customFields` are automatically passed in as `{{tokens}}` — no need to declare them on the step. If a contact has `customFields: { "position": "42" }`, a template containing `{{position}}` renders `42` for that send, no extra config required.
+**Variables available in the template:** the contact's `email`, `firstName`, `lastName`, and every key in the contact's `customFields` are automatically passed in as `{{tokens}}`. No need to declare them on the step. If a contact has `customFields: { "position": "42" }`, a template containing `{{position}}` renders `42` for that send, no extra config required. In the HTML part, values are inserted as text (HTML-escaped), while the subject and the plain-text part get them as they are: see [Values are inserted as text](/en/docs/campaigns#values-as-text).
 
 ### `wait`
 
