@@ -1,7 +1,7 @@
 ---
 title: Autenticazione a due fattori
 description: Proteggi l'accesso alla dashboard con un'app di autenticazione, salva i recovery code e scopri cosa fare se perdi l'accesso.
-updatedAt: 2026-12-19
+updatedAt: 2026-12-21
 ---
 
 L'autenticazione a due fattori aggiunge un secondo passaggio all'accesso alla
@@ -11,18 +11,23 @@ un'app di autenticazione sul telefono. È facoltativa e la attivi tu.
 ## Chi può usarla
 
 L'autenticazione a due fattori è disponibile per gli account che accedono con
-email e password. Gli account che accedono solo con Google o GitHub, per ora,
-non vedono l'opzione.
+email e password. Gli account che accedono con Google o GitHub, per ora, non
+hanno l'opzione: la pagina Security indica che non è ancora disponibile e non
+vengono offerti nemmeno i recovery code. I recovery code sono legati alla
+password, quindi esistono solo per gli account con password.
 
 ## Attivarla
 
-1. Apri **Settings**, poi **Security**.
-2. Avvia la configurazione. La dashboard mostra un codice QR.
-3. Inquadra il codice QR con la tua app di autenticazione.
-4. Inserisci il codice di sei cifre mostrato dall'app per confermare.
+1. Verifica prima il tuo indirizzo email, se non l'hai già fatto. La pagina
+   Security ti propone di inviare l'email di verifica.
+2. Apri **Settings**, poi **Security**.
+3. Attiva l'autenticazione a due fattori e conferma con la password attuale.
+4. Inquadra il codice QR con la tua app di autenticazione. Se non riesci a
+   inquadrarlo, inserisci nell'app la chiave mostrata sotto il codice.
+5. Inserisci il codice di sei cifre mostrato dall'app per confermare.
 
-Quando il codice è accettato, l'autenticazione a due fattori è attiva e la
-dashboard mostra i tuoi recovery code.
+Quando il codice è accettato, l'autenticazione a due fattori è attiva, le tue
+altre sessioni vengono disconnesse e la dashboard mostra i tuoi recovery code.
 
 ## Recovery code
 
@@ -35,8 +40,8 @@ finestra.
 - Ogni codice si usa una sola volta.
 
 Per ottenere un nuovo set, scegli **Create new codes** in **Settings**, poi
-**Security**. Serve un codice dalla tua app di autenticazione. Creare nuovi
-codici invalida il set precedente, quindi salva subito quello nuovo.
+**Security**. Servono la tua password e un codice dalla tua app di
+autenticazione. Creare nuovi codici invalida il set precedente, quindi salva subito quello nuovo.
 
 La pagina mostra solo la data in cui i codici sono stati creati. Non mostra mai
 quanti ne restano.
@@ -48,14 +53,20 @@ sei cifre dalla tua app di autenticazione. Inseriscilo per continuare.
 
 ## Se perdi l'app di autenticazione
 
-Usa un recovery code nella schermata di accesso. Usarlo:
+Nella schermata del codice, all'accesso, scegli **Lost your device? Use a
+recovery code**, poi inserisci email, password e un recovery code. Usarlo:
 
 - disattiva l'autenticazione a due fattori,
-- ti disconnette dalle altre sessioni,
+- disconnette tutte le tue sessioni, poi ti fa accedere,
+- consuma quel codice, e anche il resto del set smette di valere,
 - ti invia un'email per avvisarti.
 
-Dopo l'accesso, configura di nuovo l'autenticazione a due fattori da
-**Settings**, poi **Security**, e salva i nuovi recovery code.
+Dopo l'accesso, la dashboard ti ricorda di riattivarla. Configura di nuovo
+l'autenticazione a due fattori da **Settings**, poi **Security**, e salva i
+nuovi recovery code.
+
+Se il tuo codice è stato usato ma l'accesso non si è completato, la dashboard
+te lo dice. Non provare un altro codice: scrivi a **support@tratto.email**.
 
 ## Se perdi entrambi
 
@@ -64,4 +75,25 @@ Se non hai né l'app di autenticazione né i recovery code, scrivi a
 
 ## Disattivarla
 
-Apri **Settings**, poi **Security**, e disattiva l'autenticazione a due fattori.
+Apri **Settings**, poi **Security**, inserisci la password e disattiva
+l'autenticazione a due fattori. Per confermare ti viene chiesto un codice dalla
+tua app di autenticazione. Una volta disattivata, i recovery code smettono di
+valere.
+
+## Email sul tuo account
+
+Tratto ti scrive all'indirizzo del tuo account quando cambia qualcosa nel
+secondo fattore:
+
+- l'autenticazione a due fattori viene attivata e vengono creati i primi recovery code,
+- crei un nuovo set di recovery code,
+- un recovery code viene usato per accedere,
+- l'autenticazione a due fattori viene disattivata.
+
+Queste email arrivano da Tratto, non contengono mai un recovery code e dicono
+quando è successo. Se non riconosci l'operazione, reimposta subito la password
+e scrivi a **support@tratto.email**.
+
+Potresti ricevere anche un messaggio di Google per la stessa azione, inviato
+dal mittente predefinito del nostro provider di accesso. Non è un secondo
+avviso su un evento diverso.
