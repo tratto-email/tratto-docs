@@ -1,0 +1,97 @@
+---
+title: Two-factor authentication
+description: Protect your dashboard sign-in with an authenticator app, save your recovery codes and know what to do if you lose access.
+updatedAt: 2026-12-21
+---
+
+Two-factor authentication adds a second step to signing in to the dashboard:
+after your password, you enter a six-digit code from an authenticator app on
+your phone. It is optional and you turn it on yourself.
+
+## Who can use it
+
+Two-factor authentication is available to accounts that sign in with an email
+and password. Accounts that sign in with Google or GitHub do not get the
+option for now: the Security page tells you it is not available yet, and no
+recovery codes are offered either. Recovery codes are tied to your password, so
+they exist only for password accounts.
+
+## Turn it on
+
+1. Verify your email address first, if you have not. The Security page offers
+   to send you the verification email.
+2. Open **Settings**, then **Security**.
+3. Turn on two-factor authentication and confirm with your current password.
+4. Scan the QR code with your authenticator app. If you cannot scan it, enter
+   the key shown below the code in the app instead.
+5. Enter the six-digit code the app shows to confirm.
+
+Once the code is accepted, two-factor authentication is on, your other sessions
+are signed out and the dashboard shows your recovery codes.
+
+## Recovery codes
+
+When you turn on two-factor authentication you get ten recovery codes. They
+are shown once, so save them somewhere safe before you close the dialog.
+
+- Tick the confirmation that you saved them. You cannot close the dialog
+  without it.
+- Copy the codes, or download them as a text file.
+- Each code is for a single use.
+
+To get a new set, choose **Create new codes** in **Settings**, then
+**Security**. You need your password and a code from your authenticator app.
+Creating new codes invalidates the old set, so save the new one right away.
+
+The page shows only the date the codes were created. It never shows how many
+codes are left.
+
+## Sign in
+
+Sign in with your email and password as usual. The dashboard then asks for the
+six-digit code from your authenticator app. Enter it to continue.
+
+## If you lose your authenticator
+
+On the code screen at sign-in, choose **Lost your device? Use a recovery
+code**, then enter your email, your password and one recovery code. Using it:
+
+- turns two-factor authentication off,
+- signs out all your sessions, then signs you in,
+- uses up that code, and the rest of the set stops working too,
+- sends you an email about it.
+
+After you are in, the dashboard reminds you to turn it back on. Set it up two-factor authentication again from **Settings**,
+then **Security**, and save the new recovery codes.
+
+If your code was used but the sign-in could not be finished, the dashboard says
+so. Do not try another code: write to **support@tratto.email**.
+
+## If you lose both
+
+If you have neither your authenticator app nor your recovery codes, write to
+**support@tratto.email**.
+
+## Turn it off
+
+Open **Settings**, then **Security**, enter your password and turn two-factor
+authentication off. You are asked for a code from your authenticator app to
+confirm. Your recovery codes stop working once it is off.
+
+## Emails about your account
+
+Tratto emails you at your account address when something changes in your
+second factor:
+
+- two-factor authentication is turned on and your first recovery codes are created,
+- you create a new set of recovery codes,
+- a recovery code is used to sign in,
+- two-factor authentication is turned off.
+
+These emails come from Tratto, never contain a recovery code, and say when it
+happened. If you do not recognise the action, reset your password right away
+and write to **support@tratto.email**.
+
+You may also receive a message from Google about the same action, sent from the
+default sender of our sign-in provider. It is not a second alert about a
+different event.
