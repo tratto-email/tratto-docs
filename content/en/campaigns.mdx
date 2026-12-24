@@ -467,7 +467,7 @@ campaign, and it has five values plus `null`:
 | `"quota_unavailable"` | The quota could not be counted because of an error on our side. The quota is not exhausted | Resume it |
 | `"schedule_missed"` | A campaign **you** scheduled was picked up more than an hour after its `scheduledAt` and was not sent that late | Resume by hand if the send is still wanted, or reschedule it |
 | `"bounce_rate"` | Too many permanent bounces among the emails already sent | **Clean the list before resuming.** See below |
-| `"template_unsafe"` | The campaign body comes from a template whose HTML failed the safety check at send time (scripts, forms, embedded objects, or HTML with 1,000 or more elements open inside each other). Nothing is sent | A paused campaign cannot be edited. Fix the template, then send again as a new campaign |
+| `"template_unsafe"` | The campaign body comes from a template whose HTML failed the safety check at send time (scripts, forms, embedded objects, or HTML with 1,000 or more elements open inside each other). Nothing is sent | A paused campaign cannot be edited. Fix and save the template, then resume |
 
 **`schedule_missed` only applies to a date you set.** A campaign parked for
 its [probe wave](#probe-wave) also reads `scheduled`, but it is not paused this
