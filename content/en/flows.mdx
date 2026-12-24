@@ -233,6 +233,8 @@ Activation checks every `wait` step: a `delay` that is not a positive whole
 number without leading zeros, or a `unit` that is not one of the four above, fails with
 **422 `VALIDATION_ERROR`**. Fix the step and activate again.
 
+The same check applies to the `from` and `fromName` of each `send_email` step: at most 998 characters each, otherwise activation returns 422 `VALIDATION_ERROR`.
+
 Activation checks every `send_email` step before the flow can enroll anyone:
 the sender must be on a verified domain, and **the step's template must be
 `published`**. An unpublished one fails with **422 `TEMPLATE_NOT_PUBLISHED`** and

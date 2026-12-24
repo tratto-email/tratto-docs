@@ -233,6 +233,8 @@ L'attivazione controlla ogni step `wait`: un `delay` che non è un numero intero
 positivo senza zeri iniziali, o una `unit` che non è una delle quattro indicate sopra, fallisce con
 **422 `VALIDATION_ERROR`**. Correggi lo step e attiva di nuovo.
 
+Lo stesso controllo vale per `from` e `fromName` di ogni step `send_email`: massimo 998 caratteri ciascuno, altrimenti l'attivazione restituisce 422 `VALIDATION_ERROR`.
+
 L'attivazione controlla ogni step `send_email` prima che il flusso possa
 iscrivere qualcuno: il mittente deve stare su un dominio verificato e **il
 template dello step deve essere `published`**. Se non lo è, la richiesta

@@ -46,7 +46,7 @@ Usa `GET /v1/campaigns/{id}` per leggerne status, contenuto e statistiche.
 | `templateId` | uno dei due | copia il contenuto del template nella campagna. **Esattamente uno** fra `templateId` e `html`: entrambi, o nessuno, è un 422. Il template deve essere `published`, altrimenti la richiesta è un 422 anche in quel caso |
 | `html` | uno dei due | HTML inline, senza bisogno di un template |
 | `audienceId` | no | **omesso = tutti i contatti del workspace** |
-| `fromName` | no | in mancanza, il mittente marketing del workspace, poi quello generale |
+| `fromName` | no | in mancanza, il mittente marketing del workspace, poi quello generale. Massimo 998 caratteri; un valore più lungo restituisce 422 `VALIDATION_ERROR` |
 | `fromEmail` | no | in mancanza, il mittente marketing del workspace, poi quello generale |
 | `replyTo` | no | un indirizzo per l'header Reply-To. Vedi [Reply-To](#reply-to) |
 
