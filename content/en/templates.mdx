@@ -24,6 +24,10 @@ flow: [Markdown Templates](/en/docs/emailmd-templates). Responses on
 this page omit the `format` field for brevity; templates created before
 formats existed are `html`.
 
+HTML with 1,000 or more elements open inside each other is refused with
+`422 VALIDATION_ERROR` on create and update (999 is accepted). See
+[HTML nesting](/en/docs/error-codes#html-nesting).
+
 ## Create a Template
 
 A template is a **name plus a body**. The request accepts `name`, `format`,

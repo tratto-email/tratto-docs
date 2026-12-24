@@ -161,6 +161,14 @@ template aggiunge due casi di `VALIDATION_ERROR` (422) da conoscere:
 - **Markdown vuoto.** Un campo `markdown` vuoto o di soli spazi fallisce con
   `"markdown must not be empty."` — il render non gira mai su input vuoto.
 
+### Annidamento HTML
+
+Un HTML con 1.000 o più elementi aperti l'uno dentro l'altro viene rifiutato
+con `422 VALIDATION_ERROR`. 999 è accettato. Vale per ogni rotta che accetta
+HTML: [invio](/it/docs/send-email), batch, creazione e aggiornamento di
+template, creazione, aggiornamento e anteprima di campagna. Appiattisci il
+markup e invia di nuovo.
+
 ## `TEMPLATE_NOT_PUBLISHED` (422)
 
 Un template deve essere `published` prima di poter essere usato per inviare.

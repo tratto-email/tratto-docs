@@ -410,6 +410,17 @@ Quelli che incontrerai più spesso:
   `breaks` che non è un booleano. Il renderer ricade sul default e lo dice.
 - **Un parametro di direttiva sconosciuto** — per esempio una parola su una
   riga `::: callout` che non è fra quelle documentate.
+- **La colorazione del codice si ferma prima.** Solo i primi 4.000 caratteri
+  di codice in un documento vengono colorati, fino all'ultima riga intera. Il
+  resto resta leggibile, senza colori.
+- **Un attributo di immagine inline non accettato.** `valign` accetta
+  `baseline`, `sub`, `super`, `top`, `text-top`, `middle`, `bottom`,
+  `text-bottom` oppure una sola lunghezza CSS. `float` accetta `left`,
+  `right`, `none`, `inline-start` o `inline-end`. `border-radius` accetta da una
+  a quattro lunghezze CSS (`px`, `em`, `rem`, `pt`, `%`, oppure un numero nudo
+  letto come `px`). Qualsiasi altro valore viene scartato con un warning e l'immagine
+  resta. `srcset` e `sizes` non sono supportati: vengono scartati anch'essi con
+  un warning.
 - **`Unknown partial "brand-header"`**: il documento include il logo ma il
   workspace non ne ha caricato uno. Al suo posto non compare niente.
 

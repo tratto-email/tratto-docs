@@ -24,6 +24,10 @@ flusso end-to-end: [Template Markdown](/it/docs/emailmd-templates).
 Le risposte in questa pagina omettono il campo `format` per brevità; i
 template creati prima dell'esistenza dei formati sono `html`.
 
+Un HTML con 1.000 o più elementi aperti l'uno dentro l'altro viene rifiutato
+con `422 VALIDATION_ERROR` in creazione e aggiornamento (999 è accettato).
+Vedi [Annidamento HTML](/it/docs/error-codes#annidamento-html).
+
 ## Crea un Template
 
 Un template è un **nome più un corpo**. La richiesta accetta `name`, `format` e

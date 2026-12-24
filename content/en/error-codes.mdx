@@ -160,6 +160,13 @@ templates adds two `VALIDATION_ERROR` (422) cases worth knowing:
   fails with `"markdown must not be empty."` — the render never runs on empty
   input.
 
+### HTML nesting
+
+HTML with 1,000 or more elements open inside each other is refused with
+`422 VALIDATION_ERROR`. 999 is accepted. This applies on every route that
+takes HTML: [send](/en/docs/send-email), batch, template create and update,
+and campaign create, update and preview. Flatten the markup and send again.
+
 ## `TEMPLATE_NOT_PUBLISHED` (422)
 
 A template has to be `published` before it can be used to send. This is a code
