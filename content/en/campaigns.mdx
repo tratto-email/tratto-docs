@@ -47,7 +47,7 @@ and stats.
 | `templateId` | one of | copies the template's content into the campaign. **Exactly one** of `templateId` or `html`: both, or neither, is a 422. The template must be `published`, or the request is a 422 too |
 | `html` | one of | inline HTML, no template needed |
 | `audienceId` | no | **omitted = every contact in the workspace** |
-| `fromName` | no | falls back to the workspace marketing sender, then to the general default sender |
+| `fromName` | no | falls back to the workspace marketing sender, then to the general default sender. At most 998 characters; a longer value returns 422 `VALIDATION_ERROR` |
 | `fromEmail` | no | falls back to the workspace marketing sender, then to the general default sender |
 | `replyTo` | no | one address for the Reply-To header. See [Reply-To](#reply-to) |
 

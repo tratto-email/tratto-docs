@@ -401,7 +401,7 @@ Later, filter emails by tags or use them in webhooks.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `from` | string | | Sender, as `Name <email>` or a bare address. With a live key its domain must be verified. If omitted, the workspace transactional sender is used, or the general default sender; with neither, `422`. See [Senders](/en/docs/senders#transactional) |
+| `from` | string | | Sender, as `Name <email>` or a bare address. With a live key its domain must be verified. If omitted, the workspace transactional sender is used, or the general default sender; with neither, `422`. At most 998 characters; a longer value returns 422 `VALIDATION_ERROR`. See [Senders](/en/docs/senders#transactional) |
 | `to` | string \| string[] | ✓ | Recipient address, or an array of addresses. `to`, `cc` and `bcc` together: at most 50 distinct recipients, see [Recipients](#recipients-to-cc-and-bcc) |
 | `cc` | string[] | | Carbon copy recipients |
 | `bcc` | string[] | | Blind carbon copy recipients |

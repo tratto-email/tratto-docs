@@ -404,7 +404,7 @@ Successivamente, filtra le email per tag o usali nei webhook.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |-------|------|--------------|-------------|
-| `from` | string | | Mittente, come `Nome <email>` o indirizzo nudo. Con una chiave live il dominio deve essere verificato. Se omesso si usa il mittente transazionale del workspace, o quello generale; se mancano entrambi, `422`. Vedi [Mittenti](/it/docs/senders#transazionale) |
+| `from` | string | | Mittente, come `Nome <email>` o indirizzo nudo. Con una chiave live il dominio deve essere verificato. Se omesso si usa il mittente transazionale del workspace, o quello generale; se mancano entrambi, `422`. Massimo 998 caratteri; un valore più lungo restituisce 422 `VALIDATION_ERROR`. Vedi [Mittenti](/it/docs/senders#transazionale) |
 | `to` | string \| string[] | ✓ | Indirizzo del destinatario, o un array di indirizzi. `to`, `cc` e `bcc` insieme: al massimo 50 destinatari distinti, vedi [Destinatari](#destinatari-to-cc-e-bcc) |
 | `cc` | string[] | | Destinatari di copia carbone |
 | `bcc` | string[] | | Destinatari di copia carbone nascosta |
