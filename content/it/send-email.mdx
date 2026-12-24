@@ -410,7 +410,7 @@ Successivamente, filtra le email per tag o usali nei webhook.
 | `bcc` | string[] | | Destinatari di copia carbone nascosta |
 | `subject` | string | ✓ | Riga di oggetto dell'email (obbligatoria anche con un template, max 998 caratteri) |
 | `text` | string | | Contenuto testo semplice (usato come fallback) |
-| `html` | string | | Contenuto HTML (mutuamente esclusivo con `markdown`) |
+| `html` | string | | Contenuto HTML (mutuamente esclusivo con `markdown`). Con 1.000 o più elementi aperti l'uno dentro l'altro l'API restituisce 422 `VALIDATION_ERROR`; vedi [Annidamento HTML](/it/docs/error-codes#annidamento-html) |
 | `markdown` | string | | [Markdown](/it/docs/emailmd-templates), renderizzato lato server (mutuamente esclusivo con `html`, max 100.000 caratteri) |
 | `templateId` | string | | Template ID (al posto di `text`/`html`/`markdown`) |
 | `variables` | object | | Variabili da interpolate nel template |

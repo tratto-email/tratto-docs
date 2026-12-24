@@ -407,7 +407,7 @@ Later, filter emails by tags or use them in webhooks.
 | `bcc` | string[] | | Blind carbon copy recipients |
 | `subject` | string | ✓ | Email subject line (required with a template too, max 998 chars) |
 | `text` | string | | Plain text content (used as fallback) |
-| `html` | string | | HTML content (mutually exclusive with `markdown`) |
+| `html` | string | | HTML content (mutually exclusive with `markdown`). With 1,000 or more elements open inside each other the API returns 422 `VALIDATION_ERROR`; see [HTML nesting](/en/docs/error-codes#html-nesting) |
 | `markdown` | string | | [Markdown](/en/docs/emailmd-templates), rendered server-side (mutually exclusive with `html`, max 100,000 chars) |
 | `templateId` | string | | Template ID (instead of `text`/`html`/`markdown`) |
 | `variables` | object | | Variables to interpolate in template |

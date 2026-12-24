@@ -398,6 +398,16 @@ The ones you are most likely to meet:
   boolean. The renderer falls back to the default and says so.
 - **An unknown directive parameter** — e.g. a word on a `::: callout` line
   that is not one of the documented ones.
+- **Code colouring stops early.** Only the first 4,000 characters of code in
+  a document are coloured, up to the last full line. The rest stays readable,
+  without colours.
+- **An inline image attribute that is not accepted.** `valign` takes
+  `baseline`, `sub`, `super`, `top`, `text-top`, `middle`, `bottom`,
+  `text-bottom` or a single CSS length. `float` takes `left`, `right`, `none`,
+  `inline-start` or `inline-end`. `border-radius` takes one to four CSS
+  lengths (`px`, `em`, `rem`, `pt`, `%`, or a bare number read as `px`). Any other value is
+  dropped with a warning and the image stays. `srcset` and `sizes` are not
+  supported: they are dropped with a warning too.
 - **`Unknown partial "brand-header"`**: the document includes the logo but
   the workspace has none uploaded. Nothing is drawn in its place.
 
